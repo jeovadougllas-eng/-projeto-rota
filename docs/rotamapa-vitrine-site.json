@@ -4,12 +4,12 @@
   "url": "https://rotamapa-vitrine.crispclock1027.chatgpt.site",
   "audience": "owner-private",
   "project_id": "appgprj_6b0dcc36eecc8191a6aa6598e5db23dc",
-  "source_commit": "9a7dbbe0573aca33454de51cad1e1000d34b7f94",
-  "version_id": "appgprj_6b0dcc36eecc8191a6aa6598e5db23dc~appgver_18db8ec551e08191a2999e9108449f22",
-  "deployment_id": "appgdep_6b0dcf02227081918974e516f8f3a0f5",
+  "source_commit": "efe31513dc8aa7ce7653e9b71aea44e4dd618c33",
+  "version_id": "appgprj_6b0dcc36eecc8191a6aa6598e5db23dc~appgver_77f015de17548191be03238346170be7",
+  "deployment_id": "appgdep_6b0dd121e5ec819195ff8272e043617c",
   "status": "succeeded",
   "artifact": "RotaMapa_Vitrine_Comercial.zip",
-  "artifact_sha256": "36563aa12296f14a1501aeb9c133b7e102a457b019c08d73782c43ffb3b8cf9f",
+  "artifact_sha256": "c9131f5bd67532377f3c222d7504d80c50b61883505a12f5623839f5d63c340e",
   "app_changed": false,
   "database_changed": false,
   "validation": {
@@ -20,5 +20,11 @@
     "product_screenshots": "Current published RM with synthetic account/customer data, free OSRM/MapLibre/OpenFreeMap route",
     "landing_browser_qa": "Not performed: managed Sites preview infrastructure unavailable"
   },
-  "commercial_limits": "Plan values verified from RM model; no checkout, payment activation, invented testimonials, savings percentages or bank integration."
+  "commercial_limits": "Plan values verified from RM model; no checkout, payment activation, invented testimonials, savings percentages or bank integration.",
+  "phone_frame_revision": {
+    "scope": "CSS phone frames only",
+    "outer_height_per_width": 2.06,
+    "image_fit": "contain; full capture, no stretching",
+    "status": "published; static checks passed; browser QA unavailable"
+  }
 }
