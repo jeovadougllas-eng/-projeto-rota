@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-30",
+  "title": "RotaMapa | Rotas inteligentes",
+  "url": "https://rotamapa-vitrine.crispclock1027.chatgpt.site",
+  "audience": "owner-private",
+  "project_id": "appgprj_6b0dcc36eecc8191a6aa6598e5db23dc",
+  "source_commit": "9a7dbbe0573aca33454de51cad1e1000d34b7f94",
+  "version_id": "appgprj_6b0dcc36eecc8191a6aa6598e5db23dc~appgver_18db8ec551e08191a2999e9108449f22",
+  "deployment_id": "appgdep_6b0dcf02227081918974e516f8f3a0f5",
+  "status": "succeeded",
+  "artifact": "RotaMapa_Vitrine_Comercial.zip",
+  "artifact_sha256": "36563aa12296f14a1501aeb9c133b7e102a457b019c08d73782c43ffb3b8cf9f",
+  "app_changed": false,
+  "database_changed": false,
+  "validation": {
+    "local_links_and_assets": 35,
+    "feature_cards": 12,
+    "official_logo_bytes_preserved": true,
+    "javascript_syntax": "passed",
+    "product_screenshots": "Current published RM with synthetic account/customer data, free OSRM/MapLibre/OpenFreeMap route",
+    "landing_browser_qa": "Not performed: managed Sites preview infrastructure unavailable"
+  },
+  "commercial_limits": "Plan values verified from RM model; no checkout, payment activation, invented testimonials, savings percentages or bank integration."
+}
