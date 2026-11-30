@@ -2,11 +2,11 @@
 
 ## Estado de continuidade
 
-- Etapa atual: Web/PWA 1.19.15 publicada e validada — consulta pública pela BrasilAPI na ficha, lote e Bússola; APK/OTA suspensos.
+- Etapa atual: Web/PWA 1.19.16 publicada e validada — exportação Excel/CSV da carteira inteira ou selecionados e reconsulta de cadastros preservando dados/pins; integração Carteira em Dia aguarda link. APK/OTA suspensos.
 - Conta de continuidade: exclusivamente a conta Codex desta conversa, por decisão posterior do proprietário. Não alternar contas.
 - Branch exclusiva: `dev/rotamapa-atualizacao-integral`.
 - Base: `aebf58353428de586c59cc321032f3e63ce50cee`.
-- Produção atual: 1.19.15, dpl_CmqmSLBwqZtTPFPDCwxvm9yntrgr, READY/production, fonte 8863d7c1add9b710e97f45b2be8c64b5a9eddd55, https://traxio-preview.vercel.app/. Complemento Supabase 20261119151645 e cadastro autorizado do Arrastão permanecem preservados; nenhum SQL nesta revisão. Rollback 1.19.14 preserva os dados.
+- Produção atual: 1.19.16, dpl_GtL4NWL2UJR9BJhEyrk7JjtVrx78, READY/production, fonte 64c0edde9244f9ac054b69472105b8ee250b3a7c, https://traxio-preview.vercel.app/. Complemento Supabase 20261119151645 e cadastro autorizado do Arrastão permanecem preservados; nenhum SQL nesta revisão. Rollback 1.19.15 preserva os dados.
 - Experimental preservada: `4d8c018eed5956a4eef6e87536602a893275746c`; sem merge.
 - Datas e horários de uso seguem America/Fortaleza. Referências históricas de etapas e do Prompt Mestre foram preservadas.
 
@@ -1342,3 +1342,8 @@ Diagnóstico: Excel/PDF selecionados já disponíveis em Clientes, porém CSV ap
 Correção de preenchimento: antes de trocar a fonte pública, conserva valores efetivos de identidade/contato/endereço que estavam apenas na evidência anterior. Restaura valores originais não vazios dos campos comerciais após normalização. Campos explicitamente apagados continuam protegidos; sem geocodificação, alteração de coordenadas, fonte/confirmação de pin ou override de localização. Fonte pública e diagnóstico de execução podem ser atualizados. Testes de localização conferem os metadados e coordenadas antes/depois.
 
 Validação inicial: 374 testes unitários aprovados, npm run check e git diff --check aprovados. 20 cenários de navegador validados em computador/celular: Excel/PDF/CSV offline, todos/selecionados, guardas de conta/carteira/seleção, atalho de reconsulta e preservação de dados e pins. A primeira rodada teve 19 aprovados e um teste de lote cuja simulação respondia com CNPJ fixo quando a nuvem simulada recolocava um segundo cliente; corrigida a simulação para responder cada CNPJ solicitado, com 2 casos de atalho aprovados na repetição. Prévia móvel dos três formatos inspecionada. Sem SQL, auth/RLS, banco real, APK/OTA ou alteração no Carteira em Dia. Próximo passo: finalizar navegador e publicar no projeto existente. Rollback: 1.19.15, fonte 8863d7c1add9b710e97f45b2be8c64b5a9eddd55.
+
+
+Publicação 1.19.16 concluída em 30/11/2026: fonte 64c0edde9244f9ac054b69472105b8ee250b3a7c, deployment dpl_GtL4NWL2UJR9BJhEyrk7JjtVrx78, projeto prj_Bes4oJLB9Nsv4tosvzI29F5sfytu/equipe team_nkA7YdysnXiPjmhoqbOoTBzc, READY/production com alias https://traxio-preview.vercel.app/. Manifesto idêntico ao build local e 280 hashes conferidos. 20 cenários de navegador repetidos no domínio público, todos aprovados, com registros/serviços sintéticos. Evidência: docs/rotamapa-1.19.16-release.json. Servidor local encerrado. Receber pelo aviso Atualizar agora da PWA. Sem consulta/alteração em conta real, banco, autenticação ou APK/OTA. Localizações e dados existentes protegidos conforme testes; fonte/diagnóstico da consulta podem ser renovados pelo usuário. Rollback para fonte 8863d7c1add9b710e97f45b2be8c64b5a9eddd55 (1.19.15), preservando os registros salvos.
+
+Carteira em Dia: listagem de Sites conectados consultada somente para identificar o aplicativo, sem alterações. Nenhum Site com esse nome foi localizado; aguarda link solicitado ao titular. Acesso por atalho é separado de sincronização de clientes/pedidos, que exige conferir armazenamento e interface autenticada, associação por CNPJ e deduplicação por ID de pedido, sem inferir faturamento ou duplicar vendas. Nenhum dado foi enviado a outro aplicativo.

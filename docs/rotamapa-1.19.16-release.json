@@ -1,0 +1,22 @@
+{
+  "version": "1.19.16",
+  "url": "https://traxio-preview.vercel.app/",
+  "target": "production",
+  "status": "READY",
+  "sourceCommit": "64c0edde9244f9ac054b69472105b8ee250b3a7c",
+  "deploymentId": "dpl_GtL4NWL2UJR9BJhEyrk7JjtVrx78",
+  "validation": {
+    "publicFileHashes": 280,
+    "modelTests": 374,
+    "localBrowserCases": 20,
+    "publishedBrowserCases": 20
+  },
+  "limits": [
+    "Chromium simulated desktop/phone; no physical iPhone or Safari verified",
+    "Synthetic account and API records; no live client enrichment or customer data writes",
+    "Carteira em Dia integration awaits the application link and data-interface assessment"
+  ],
+  "databaseChanges": false,
+  "android": "suspended",
+  "rollbackVersion": "1.19.15"
+}
