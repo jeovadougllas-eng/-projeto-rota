@@ -30,14 +30,15 @@ add('painel','gerenciar','Gerenciar carteiras','Trocar, atualizar ou consultar v
 action('painel','sincronizacao','Sincronização','Conferir os dados deste aparelho.',()=>go('dados','sincronizacao'));
 for(const n of [take('#fieldNextStep'),take('.quick-actions',home),$('agendaDashboard')])if(n)n.hidden=true;
 const registry=take('.registry-card'),registryActions=take('.registry-title-actions'),registryFilters=$('registryFilters'),extra=$('fieldRegistryExtra');
-add('clientes','lista','Consultar e selecionar clientes','Buscar lojas, selecionar e exportar PDF ou Excel.',[registryActions,registry]);
-add('clientes','exportar','Selecionar e exportar','Marcar lojas e preparar PDF ou Excel.',[registryActions,registry]);
+add('clientes','lista','Consultar e selecionar clientes','Buscar lojas, selecionar e exportar PDF, Excel ou CSV.',[registryActions,registry]);
+add('clientes','exportar','Selecionar e exportar','Marcar lojas e preparar PDF, Excel ou CSV.',[registryActions,registry]);
 const filterView=add('clientes','filtros','Filtros de clientes','Cidade, bairros, prioridade e localização.',[registryFilters,extra]);
 pages.get('clientes').landing.querySelector('[data-rm-open=filtros]').hidden=true;
 if(filterView){const apply=button('Aplicar filtros',()=>go('clientes','lista'));filterView.append(apply);registryFilters.hidden=false;if(extra)extra.open=true;}
 if($('registryFilterToggle'))$('registryFilterToggle').onclick=()=>go('clientes','filtros');
 // Replace only the old filter visibility listener; retain every filtering input/handler.
 if($('registryFilterToggle'))$('registryFilterToggle').addEventListener('click',()=>{registryFilters.hidden=false;go('clientes','filtros');});
+action('clientes','completar','Completar cadastros pela BrasilAPI','Consultar novamente e preencher dados ausentes, preservando localizações.',()=>{go('dados','ferramentas');const box=$('enrichStart')?.closest('details');if(box)box.open=true;$('enrichRefresh')?.focus();});
 action('clientes','novo','Cadastrar cliente','CNPJ, empresa, contato e endereço.',()=>registryActions?.querySelector('button')?.click());
 add('clientes','cobertura','Cobertura de visitas','Clientes visitados e pendentes neste mês.',['portfolioVisitCoverage']);
 action('clientes','localizacoes','Revisar localizações','Conferir os pontos que precisam de atenção.',()=>go('mapa','localizacoes'));

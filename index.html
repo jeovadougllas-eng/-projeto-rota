@@ -43,8 +43,8 @@ if(new URLSearchParams(location.search).has('code'))document.documentElement.cla
   <p id="importStatus" class="muted" role="status"></p>
 </div>
 <details class="traxio-data-expand"><summary>Completar dados dos clientes <span>Consultar informações por CNPJ</span></summary>
-  <div class="enrich-box"><p class="muted">Consulte informações públicas de empresas que tenham CNPJ. Os dados originais não são substituídos automaticamente.</p>
-  <div class="row"><button id="enrichStart" type="button">Consultar CNPJs pendentes</button><button id="enrichStop" class="secondary" type="button" disabled>Pausar consultas</button><button id="enrichRefresh" class="secondary" type="button">Atualizar dados já consultados</button></div>
+  <div class="enrich-box"><p class="muted">Consulte informações públicas de empresas que tenham CNPJ. Preenche somente dados ausentes. Dados preenchidos, campos apagados manualmente e localizações confirmadas são preservados.</p>
+  <div class="row"><button id="enrichStart" type="button">Consultar CNPJs pendentes</button><button id="enrichStop" class="secondary" type="button" disabled>Pausar consultas</button><button id="enrichRefresh" class="secondary" type="button">Completar todos os cadastros</button></div>
   <progress id="enrichProgress" max="100" value="0" style="width:100%;height:13px;margin-top:13px"></progress>
   <p id="enrichStatus" role="status" aria-live="polite" class="muted">Aguardando consulta.</p><p id="enrichDiagnostic" class="muted" style="font-weight:650;overflow-wrap:anywhere"></p>
   <p class="muted">Mantenha a página aberta durante a consulta. Se houver interrupção, você poderá continuar de onde parou.</p></div>
@@ -453,7 +453,7 @@ window.rotamapaImportRows=async function(rows,fileName){
 };
 $('sheetFile').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{if(file.size>8_000_000)throw Error('Arquivo acima de 8 MB');let rows;const ext=file.name.split('.').pop().toLowerCase();if(ext==='csv')rows=parseCSV(await file.text());else{if(!window.XLSX)throw Error('Biblioteca de Excel indisponível; conecte-se à internet ou exporte CSV');const book=XLSX.read(await file.arrayBuffer(),{type:'array'});rows=XLSX.utils.sheet_to_json(book.Sheets[book.SheetNames[0]],{header:1,defval:'',raw:false})}if(rows.length<2)throw Error('Nenhum registro');if(!rows[0].map(norm).some(h=>['nome','razaosocial','cliente','nomefantasia','fantasia'].includes(h)))throw Error('Coluna Nome ou Razão Social não encontrada');if(await RotaMapaClientImport.preview(rows,file.name))window.RotaMapaPortfolios.beginImport({rows,fileName:file.name});}catch(err){$('importStatus').textContent='Erro na importação: '+err.message;}e.target.value='';};
 function download(content,name,type){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)}
-$('exportCSV').onclick=()=>{const rows=[['Nome','Endereço','CEP','Latitude','Longitude','Prioridade'],...RotaMapaGoogleModel.clean(clients,{exporting:true}).map(c=>[c.name,c.address,c.cep||'',c.lat??'',c.lon??'',c.priority])];download('\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(';')).join('\r\n'),'projeto_rota_clientes.csv','text/csv;charset=utf-8')};
+$('exportCSV').onclick=()=>{const rows=[['Nome','CNPJ','Nome fantasia','Endereço','CEP','Latitude','Longitude','Prioridade'],...RotaMapaGoogleModel.clean(clients,{exporting:true}).map(c=>[c.name,clientCNPJ(c),RotaMapaClientIdentity.fantasy(c),c.address,c.cep||'',c.lat??'',c.lon??'',c.priority])];download('\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(';')).join('\r\n'),'projeto_rota_clientes.csv','text/csv;charset=utf-8')};
 $('backup').onclick=()=>download(JSON.stringify({version:1,clients:RotaMapaGoogleModel.clean(clients,{exporting:true})},null,2),'projeto_rota_backup.json','application/json');
 $('restore').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;if(f.size>8_000_000)throw Error('Arquivo muito grande');const data=JSON.parse(await f.text());if(!Array.isArray(data.clients)||data.clients.length>20000||!data.clients.every(c=>typeof c.name==='string'&&c.name.length<500))throw Error('Backup inválido');if(confirm('Substituir clientes atuais?')){clients=data.clients.map(c=>({...c,id:uid(),lat:valid(Number(c.lat),Number(c.lon))&&c.lat!=null&&c.lon!=null?Number(c.lat):null,lon:valid(Number(c.lat),Number(c.lon))&&c.lat!=null&&c.lon!=null?Number(c.lon):null}));save();enrichUI('Backup restaurado.')}}catch(err){alert(err.message)}e.target.value=''};
 $('clear').onclick=()=>{if(confirm('Apagar toda a carteira local?')){clients=[];save();enrichUI('Carteira apagada.')}};
@@ -481,7 +481,7 @@ async function enrichRun(refresh=false,onlyId=null){
  const all=enrichStats().eligible.filter(c=>onlyId===null||String(c.id)===String(onlyId));
  const pending=all.filter(c=>refresh||c.companyData?.cnpj!==clientCNPJ(c));
  if(!pending.length){enrichUI('Nenhuma consulta pendente.');return}
- if(refresh&&!confirm('Atualizar os dados públicos dos '+pending.length+' clientes? Os dados originais serão preservados.'))return;
+ if(refresh&&!confirm('Consultar novamente '+pending.length+' CNPJs para completar somente os dados ausentes? Campos preenchidos e localizações confirmadas serão preservados.'))return;
  enrichRunning=true;enrichStopRequested=false;enrichProcessed=0;enrichTotal=pending.length;enrichLastError='';
  let consecutiveFailures=0,haltReason='';
  enrichUI('Consultando... mantenha esta aba aberta e a tela ligada.');

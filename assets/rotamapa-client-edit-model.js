@@ -20,11 +20,15 @@ function apply(record,original,draft){const next={...record,name:draft.name},cha
 function enrich(record,data){
  const cnpj=root.RotaMapaClientIdentity.cnpj(record);
  if(!validCnpj(cnpj)||data?.cnpj!==cnpj||data?.companyData?.cnpj!==cnpj||!['CNPJ.biz · página pública','BrasilAPI · consulta pública'].includes(data?.companyData?.source))throw Error('O CNPJ da consulta não corresponde ao cadastro.');
- let next=clone(record);next.companyData=clone(data.companyData);
+ let next=clone(record);
+ // Keep effective values that previously existed only in imported/public evidence.
+ for(const {key} of definitions){const value=read(record,key);if(key!=='cnpj'&&value&&!own(record.manualFields,key)&&!text(next[key]))next[key]=value;}
+ next.companyData=clone(data.companyData);
  const addressKeys=['street','houseNumber','complement','city','neighborhood','state','cep'],manual=record.manualFields||{};
  const hasAddress=!!text(record.address)||addressKeys.some(k=>!!text(record[k]));
  const protectedAddress=addressKeys.some(k=>own(manual,k))||!!record.addressManuallyEdited&&hasAddress;
  const previousAddress=root.TraxioGeo.addressParts({...record,addressFieldsVersion:undefined}),addressNames={houseNumber:'house',neighborhood:'district',cep:'zip'};
+ if(!protectedAddress)for(const key of addressKeys){const old=previousAddress[addressNames[key]||key];if(text(old)&&!text(next[key])&&!own(manual,key))next[key]=old;}
  // Older empty manual registrations were incorrectly marked as edited addresses.
  if(!protectedAddress&&!hasAddress){next.addressManuallyEdited=false;const region=next.geocodingRegionOverride;if(region&&!['city','district','state'].some(k=>text(region[k])))delete next.geocodingRegionOverride;}
  for(const k of ['fantasyName',...addressKeys,'phone','email']){
@@ -34,6 +38,7 @@ function enrich(record,data){
  next.companyLookupPending=false;next.companyLookupProvider=data.companyData.source==='BrasilAPI · consulta pública'?'brasilapi':'cnpj_biz';delete next.companyError;
  if(!protectedAddress)next=root.TraxioGeo.structured(next,{fillMissing:true});
  if(!text(next.address)&&!protectedAddress)next.address=[next.street,next.houseNumber?'nº '+next.houseNumber:'',next.complement].filter(Boolean).join(' · ');
+ for(const key of [...addressKeys,'address','name'])if(text(record[key])&&!(key==='name'&&record.companyLookupPending&&record.name==='Cliente CNPJ '+cnpj))next[key]=record[key];
  return next;
 }
 root.RotaMapaClientEditModel={definitions,read,extras,stage,apply,enrich,validCnpj};
