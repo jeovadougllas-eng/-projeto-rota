@@ -1367,3 +1367,8 @@ Fonte remota do Site: 9a7dbbe0573aca33454de51cad1e1000d34b7f94; projeto appgprj_
 Titular aprovou a vitrine e pediu somente corrigir celulares excessivamente estreitos/compridos. Alterado exclusivamente dist/vitrine.css no Site independente: corpo com proporção fixa largura:altura 1:2,06; bordas metálicas discretas, câmera em pílula e indicador inferior; telas inteiras com object-fit:contain e sem bordas extras que alongavam a imagem. Molduras do hero, cenas, sequência e imagem inline seguem a mesma proporção. HTML, textos, imagens, scripts, preços e destinos mantidos byte a byte. Checks: git diff --check, alteração limitada a um CSS, chaves CSS balanceadas e dimensões calculadas para larguras 96/140/180/220/240px. Limitação anterior de browser QA do Sites permanece.
 
 Fonte efe31513dc8aa7ce7653e9b71aea44e4dd618c33, deployment appgdep_6b0dd121e5ec819195ff8272e043617c succeeded; URL https://rotamapa-vitrine.crispclock1027.chatgpt.site preservada, acesso privado mantido. ZIP atualizado. Aplicativo/PWA e banco sem mudanças. Evidência atualizada em docs/rotamapa-vitrine-site.json.
+
+
+### 30/11/2026 — Legendas dos smartphones centralizadas
+
+Somente a regra .sequence figcaption{text-align:center} foi adicionada ao CSS da vitrine, alinhando cada legenda ao centro da moldura correspondente. HTML, imagens, scripts e demais estilos preservados. git diff --check aprovado; verificação visual em navegador continua indisponível. Fonte 2bd9b0b1762f91977eccf2e12fc14f4a8d7bf54a publicada com sucesso no mesmo Site privado; ZIP atualizado. App/PWA sem alterações.
