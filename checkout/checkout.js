@@ -16,6 +16,8 @@
   if(plan.cents===0){document.getElementById('payment-heading').textContent='Comece com o Essencial';document.getElementById('payment-provider').hidden=true;document.getElementById('payment-description').textContent='O plano Essencial é gratuito. Crie sua conta no RotaMapa para começar, sem pagamento pela InfinitePay.';document.getElementById('payment-note').textContent='Nenhum pagamento é necessário para esta opção.';free.hidden=false;status.textContent='Plano gratuito: continue para o cadastro.';return;}
   const paymentUrl=validPaymentUrl(plan.paymentUrl);
   if(!paymentUrl){document.getElementById('payment-heading').textContent='Pagamento em preparação';status.textContent='O pagamento deste plano ainda não está disponível. Falta configurar o link oficial da InfinitePay. Nenhuma cobrança será realizada nesta prévia.';return;}
+  document.getElementById('payment-heading').textContent='Pagamento pela';
+  if(plan.installments)document.getElementById('payment-note').textContent='Até '+plan.installments+'x de '+(plan.installmentCents/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})+'. Total de '+(plan.cents/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})+' por 12 meses de acesso. Confira as condições finais na InfinitePay. O pagamento não ativa o plano automaticamente.';
   document.getElementById('payment-description').textContent='Ao continuar, você será direcionado ao ambiente oficial da InfinitePay para conferir o valor e as formas de pagamento. Verifique se o plano e o período correspondem à sua escolha.';
   payment.href=paymentUrl;payment.hidden=false;status.textContent='O pagamento será concluído no site da InfinitePay. Um clique não confirma pagamento nem ativa o plano.';
 })();
