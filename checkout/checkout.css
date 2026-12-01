@@ -1,0 +1,31 @@
+.checkout{min-height:100vh;background:radial-gradient(ellipse at 82% 10%,#105254 0,transparent 54%),radial-gradient(ellipse at 6% 95%,#0b4945 0,transparent 52%),#041e25}
+.checkout-back{font-weight:720;color:#73e5d5;font-size:.86rem}
+.checkout-back:hover{text-decoration:underline;text-underline-offset:4px}
+.checkout-main{padding-block:clamp(32px,7vw,84px)}
+.checkout-main h1{font-size:clamp(2.6rem,7vw,5.9rem);color:#f3fafb;text-shadow:0 0 28px #16bca568;margin-bottom:26px}
+.checkout-main h1::after{content:"";display:block;width:72px;height:4px;background:#d0f218;border-radius:6px;margin-top:14px;box-shadow:0 0 16px #d0f21855}
+.checkout-grid{display:grid;gap:18px;align-items:start}
+.checkout-panel{border:1px solid #39776f;border-radius:16px;background:#07343e;padding:clamp(18px,4vw,34px);min-width:0}
+.checkout-form{display:grid;gap:8px}
+.checkout-form label{font-weight:750}
+.checkout-form label:not(:first-child){margin-top:14px}
+.checkout-form input{width:100%;min-height:49px;border:1px solid #39776f;border-radius:8px;background:#0b4247;color:#fff;padding:10px 12px;font:inherit}
+.checkout-form input:focus-visible{outline:2px solid #d0f218;outline-offset:3px}
+.checkout-form p,.checkout-note{color:#c0d8dc;font-size:.92rem}
+.checkout-summary{background:linear-gradient(145deg,#0d4142,#082e38);border-color:#d0f218;box-shadow:0 0 34px #d0f21820}
+.checkout-summary h2{font-size:clamp(1.9rem,4vw,3.1rem);border-bottom:1px solid #39776f;padding-bottom:13px;margin-bottom:16px}
+.checkout-product{font-size:1.2rem;font-weight:780}
+.checkout-plan{color:#7ee3d0;font-weight:760;margin:2px 0 9px}
+.checkout-price{color:#e4ff89;display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 9px;margin:11px 0 20px}
+.checkout-price strong{font:400 clamp(2.7rem,7vw,4.75rem)/.95 "Archivo Black",Impact,sans-serif;letter-spacing:-.06em;text-shadow:0 0 21px #d0f21850}
+.checkout-button{width:100%;margin-bottom:10px}
+.checkout-button:disabled{opacity:.55;cursor:default;animation:none}
+.checkout-status:not(:empty){margin-top:12px;padding:10px 12px;border-radius:8px;background:#0d494b;color:#e7f5f2}
+@media(min-width:760px){.checkout-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+.checkout-button[hidden]{display:none}
+.checkout-form h2{font-size:clamp(1.85rem,3.9vw,3rem)}
+.payment-title{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.payment-title img{width:clamp(120px,17vw,188px);height:auto;max-width:100%}
+.checkout-form p strong{color:#e7f5f2}
+
+.checkout-back{font-size:1rem}.checkout-features{padding-left:20px;color:#c0d8dc;margin:16px 0}.checkout-features li{margin-bottom:8px}.checkout-note{line-height:1.55}.checkout-plan{font-size:1.1rem}.checkout [hidden]{display:none!important}.checkout-status{overflow-wrap:anywhere}.checkout-main h1{max-width:20ch}.checkout-form p{font-size:1rem}@media(max-width:440px){.checkout .bar{align-items:center;gap:12px;flex-wrap:wrap;padding-block:16px}.checkout .checkout-back{font-size:.9rem}.checkout-price strong{font-size:clamp(2.5rem,10vw,3.5rem)}}

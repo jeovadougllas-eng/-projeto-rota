@@ -1,0 +1,1 @@
+import{defineConfig}from'playwright/test';import base from'./playwright.company-lookup.config.js';export default defineConfig({...base,testMatch:['custom-domain-routes.spec.js','client-company-lookup.spec.js'],outputDir:'test-results-custom-domain',timeout:45000});

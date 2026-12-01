@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#032e38">
+  <title>Confira seu plano | RotaMapa</title>
+  <link rel="icon" href="../vitrine/media/favicon.png">
+  <link rel="stylesheet" href="../vitrine/vitrine.css">
+  <link rel="stylesheet" href="checkout.css">
+  <script src="planos.js" defer></script>
+  <script src="checkout.js" defer></script>
+</head>
+<body class="checkout">
+
+<a class="skip" href="#conteudo">Pular para conteúdo</a>
+<header class="header"><div class="wrap bar">
+<a class="brand storefront-brand" href="../vitrine/"><span class="brand-cut"><img src="../vitrine/media/logo-oficial.webp" alt="RotaMapa" width="1540" height="306"></span><span class="brand-slogan">Gestão comercial em campo</span></a>
+  <a class="checkout-back" href="../vitrine/#acesso">Voltar aos planos</a>
+</div></header>
+<main class="wrap checkout-main" id="conteudo">
+  <h1>Confira seu plano</h1>
+  <div class="checkout-grid">
+    <section class="checkout-panel checkout-form" aria-labelledby="payment-title">
+      <h2 id="payment-title" class="payment-title"><span id="payment-heading">Pagamento pela</span> <img id="payment-provider" src="infinitepay.svg" alt="InfinitePay" width="972" height="200"></h2>
+      <p id="payment-description">Checkout preparado para a InfinitePay. Os links oficiais de pagamento ainda não foram configurados.</p><ul id="checkout-features" class="checkout-features"></ul><p class="checkout-note" id="payment-note">Esta página não coleta dados de cartão nem confirma pagamento, recorrência ou ativação do plano.</p>
+    </section>
+    <section class="checkout-panel checkout-summary" aria-labelledby="summary-title">
+      <h2 id="summary-title">Resumo do pedido</h2>
+      <p class="checkout-product">RotaMapa</p>
+      <p class="checkout-plan" id="checkout-plan"></p>
+      <p class="checkout-price"><strong id="checkout-value"></strong> <span id="checkout-period"></span></p>
+      <a class="button gold glow checkout-button" hidden>Continuar para pagamento</a><a id="checkout-free" class="button gold glow checkout-button" href="/cadastro" hidden>Acessar o plano Essencial no RM</a>
+      <p id="checkout-status" class="checkout-status" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+  <noscript><p>Ative o JavaScript para consultar o plano nesta prévia.</p></noscript>
+</main>
+</body>
+</html>

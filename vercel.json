@@ -281,5 +281,46 @@
     "api/cnpj-biz.js": {
       "maxDuration": 45
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/vitrine",
+      "destination": "/vitrine/",
+      "permanent": true
+    },
+    {
+      "source": "/checkout",
+      "destination": "/checkout/",
+      "permanent": true
+    },
+    {
+      "source": "/login/",
+      "destination": "/login",
+      "permanent": true
+    },
+    {
+      "source": "/cadastro/",
+      "destination": "/cadastro",
+      "permanent": true
+    },
+    {
+      "source": "/recuperar-senha/",
+      "destination": "/recuperar-senha",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/login",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cadastro",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/recuperar-senha",
+      "destination": "/index.html"
+    }
+  ]
 }

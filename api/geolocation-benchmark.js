@@ -13,7 +13,7 @@ export default async function handler(req,res){
  if(req.method==='GET')return res.status(200).json({readOnly:true,configured});
  const error=(status,message,code='service')=>{console.warn(JSON.stringify({event:'geolocation_failure',requestId,status,code,elapsedMs:Date.now()-started}));return res.status(status).json({error:message,code,requestId});};
  if(req.method!=='POST'){res.setHeader('Allow','GET, POST');return error(405,'Método não permitido.');}
- if(req.headers.origin&&!['https://traxio-preview.vercel.app','http://127.0.0.1:4173',...nativeOrigins].includes(req.headers.origin))return error(403,'Origem não permitida.','origin');
+ if(req.headers.origin&&!['https://traxio-preview.vercel.app','https://rotamapa.dougapps.com.br','http://127.0.0.1:4173',...nativeOrigins].includes(req.headers.origin))return error(403,'Origem não permitida.','origin');
  const authorization=req.headers.authorization||'';if(!/^Bearer \S+$/.test(authorization))return error(401,'Entre na sua conta do aplicativo.','session');
  let q;try{const body=typeof req.body==='string'?JSON.parse(req.body):req.body;if(JSON.stringify(body||{}).length>4096)throw Error('Endereço muito longo.');q=validateQuery(body);}catch(e){return error(400,e.message,'invalid_query');}
  let user;

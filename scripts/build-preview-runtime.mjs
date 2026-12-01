@@ -10,7 +10,7 @@ const release=process.env.ROTAMAPA_PUBLIC_RELEASE==='1';
 if(process.env.VERCEL_ENV==='production'&&!release)throw Error('Use the explicitly authorized production build entry.');
 const commit=process.env.VERCEL_GIT_COMMIT_SHA||execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
 if(!/^[a-f0-9]{40}$/.test(commit))throw Error('A verified source commit is required.');
-const allowed=['index.html','privacidade.html','termos.html','iphone.webmanifest','iphone-sw.js','iphone-offline.html','assets'];
+const allowed=['index.html','privacidade.html','termos.html','iphone.webmanifest','iphone-sw.js','iphone-offline.html','assets','vitrine','checkout'];
 // Android distribution is suspended by the owner. This output contains Web/PWA only.
 if(!process.env.VERCEL){
  const branch=process.env.GITHUB_REF_NAME||execFileSync('git',['branch','--show-current'],{cwd:root,encoding:'utf8'}).trim();

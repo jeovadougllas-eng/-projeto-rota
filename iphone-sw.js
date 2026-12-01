@@ -12,7 +12,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
 })()));
 // Natural activation still waits for old tabs. Explicit activation requires every open app
 // to acknowledge that it is safe, then each consenting page reloads itself. Existing pages keep their controller until navigation.
-const appClient=c=>{try{const u=new URL(c.url);return u.origin===self.location.origin&&['/','/index.html','/iphone-offline.html'].includes(u.pathname);}catch{return false;}};
+const appClient=c=>{try{const u=new URL(c.url);return u.origin===self.location.origin&&['/','/index.html','/iphone-offline.html','/login','/cadastro','/recuperar-senha'].includes(u.pathname);}catch{return false;}};
 let approval=null;
 async function activateOnRequest(source,id){
  if(!source||!appClient(source)||typeof id!=='string'||id.length>100)return;
@@ -51,7 +51,7 @@ self.addEventListener('fetch',event=>{
  const r=event.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==self.location.origin)return;
  if(r.mode==='navigate'){
   const launchQuery=[...u.searchParams].every(([key,value])=>key==='source'&&['iphone-pwa','pwa'].includes(value))&&[...u.searchParams].length<=1;
-  if(!['/','/index.html'].includes(u.pathname)||!launchQuery||u.hash)return;
+  if(!['/','/index.html','/login','/cadastro','/recuperar-senha'].includes(u.pathname)||!launchQuery||u.hash)return;
   event.respondWith(caches.open(SHELL).then(async c=>(await c.match('/'))||fetch(r).catch(async()=>await c.match(OFFLINE))));return;
  }
  if(!u.pathname.startsWith('/assets/')&&u.pathname!=='/iphone.webmanifest')return;
