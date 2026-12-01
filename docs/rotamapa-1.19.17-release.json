@@ -1,0 +1,31 @@
+{
+  "version": "1.19.17",
+  "url": "https://traxio-preview.vercel.app/",
+  "target": "production",
+  "status": "READY",
+  "sourceCommit": "a056e30bbadaf37f897e64eb773eccb703f0d914",
+  "deploymentId": "dpl_8FJ3judDz1bpoQjU74Rvh4CewKoZ",
+  "customDomain": "rotamapa.dougapps.com.br",
+  "domainAssigned": true,
+  "domainOwnershipVerified": true,
+  "dnsConfigured": false,
+  "httpsOnCustomDomainVerified": false,
+  "authenticationRedirectConfiguration": "Requires external verification; unchanged",
+  "validation": {
+    "publicFileHashes": 308,
+    "modelTests": 376,
+    "localBrowserCases": 18,
+    "publishedBrowserCases": 18,
+    "newOriginAuthGate": 401
+  },
+  "limits": [
+    "Custom domain DNS and HTTPS not yet operational/verified",
+    "Real OAuth/signup/recovery callbacks on new domain not tested; Supabase allowlist requires review",
+    "Maps browser key referrer restrictions require review if present",
+    "Synthetic accounts and services only; no real data writes",
+    "Published initial auth-route fixture blocked public page GETs; corrected fixture and both viewport cases passed on repeat"
+  ],
+  "databaseChanges": false,
+  "android": "suspended",
+  "rollbackVersion": "1.19.16"
+}

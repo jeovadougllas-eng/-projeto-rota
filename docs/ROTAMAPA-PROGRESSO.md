@@ -2,11 +2,11 @@
 
 ## Estado de continuidade
 
-- Etapa atual: Web/PWA 1.19.16 publicada e validada — exportação Excel/CSV da carteira inteira ou selecionados e reconsulta de cadastros preservando dados/pins; integração Carteira em Dia aguarda link. APK/OTA suspensos.
+- Etapa atual: Web/PWA 1.19.17 publicada — caminhos unificados e domínio associado. DNS/HTTPS do domínio próprio e retornos Auth dependem de configuração externa. Integração Carteira em Dia em análise; APK/OTA suspensos.
 - Conta de continuidade: exclusivamente a conta Codex desta conversa, por decisão posterior do proprietário. Não alternar contas.
 - Branch exclusiva: `dev/rotamapa-atualizacao-integral`.
 - Base: `aebf58353428de586c59cc321032f3e63ce50cee`.
-- Produção atual: 1.19.16, dpl_GtL4NWL2UJR9BJhEyrk7JjtVrx78, READY/production, fonte 64c0edde9244f9ac054b69472105b8ee250b3a7c, https://traxio-preview.vercel.app/. Complemento Supabase 20261119151645 e cadastro autorizado do Arrastão permanecem preservados; nenhum SQL nesta revisão. Rollback 1.19.15 preserva os dados.
+- Produção atual: 1.19.17, dpl_8FJ3judDz1bpoQjU74Rvh4CewKoZ, READY/production, fonte a056e30bbadaf37f897e64eb773eccb703f0d914, https://traxio-preview.vercel.app/. Complemento Supabase 20261119151645 e cadastro autorizado do Arrastão permanecem preservados; nenhum SQL nesta revisão. Rollback 1.19.16 preserva os dados.
 - Experimental preservada: `4d8c018eed5956a4eef6e87536602a893275746c`; sem merge.
 - Datas e horários de uso seguem America/Fortaleza. Referências históricas de etapas e do Prompt Mestre foram preservadas.
 
@@ -1393,3 +1393,6 @@ Vitrine e checkout estáticos aprovados copiados para o build Web/PWA do projeto
 Endereço antigo sem redirecionamento forçado. No novo domínio, aviso no acesso orienta sincronizar no endereço antigo e não desinstalar a PWA com pendências. Nenhuma transferência de tokens/sessões por URL, alteração de chaves locais ou login real. Supabase Redirect URLs e restrições de chave Google são configurações externas pendentes de conferência: tools atuais não oferecem configuração Auth nem acesso Cloudflare. Instruções e rollback em docs/ROTAMAPA-DOMINIO.md. Nenhum SQL, alteração de usuários, RLS, plano, banco real ou APK/OTA.
 
 Validação local: npm run check e git diff --check aprovados; suíte de modelos anterior 374 e 2 novos testes de origem/rotas passaram; suíte completa em conferência final. 18 cenários de navegador (desktop/celular) passaram, incluindo formulários reais, acesso por caminhos, vitrine/checkout e regressões de preenchimento/preservação de clientes. Contas e serviços sintéticos. Próximo passo: publicar código, conferir os caminhos no endereço existente e aguardar DNS/URLs de retorno antes de declarar o domínio novo operacional.
+
+
+Publicação 1.19.17 concluída: fonte a056e30bbadaf37f897e64eb773eccb703f0d914, deployment dpl_8FJ3judDz1bpoQjU74Rvh4CewKoZ READY/production, aliases antigo e custom associado confirmados. 308 hashes públicos idênticos ao build local; cinco caminhos novos servidos no endereço antigo. Novo Origin do domínio passa à barreira de autenticação (HTTP 401 sem sessão, sem chamada externa). 376 modelos aprovados; 18 cenários publicados validados (16 na primeira rodada e 2 formulários em repetição após corrigir a fixture para permitir GET de arquivos públicos e manter APIs bloqueadas). Nenhum dado real alterado. Servidor local encerrado. Evidência: docs/rotamapa-1.19.17-release.json. Conferência final da Vercel ainda mostra cnames/aValues vazios e misconfigured=true; NÃO declarar domínio operacional, DNS propagado, HTTPS ou login real validados. Pergunta ao titular sobre CNAME pendente. docs/ROTAMAPA-DOMINIO.md contém DNS, retornos Supabase, transição de armazenamento, preservação do link antigo e rollback 1.19.16. Site privado original continua preservado.
