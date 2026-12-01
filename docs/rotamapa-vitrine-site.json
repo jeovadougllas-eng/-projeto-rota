@@ -4,12 +4,12 @@
   "url": "https://rotamapa-vitrine.crispclock1027.chatgpt.site",
   "audience": "owner-private",
   "project_id": "appgprj_6b0dcc36eecc8191a6aa6598e5db23dc",
-  "source_commit": "2bd9b0b1762f91977eccf2e12fc14f4a8d7bf54a",
-  "version_id": "appgprj_6b0dcc36eecc8191a6aa6598e5db23dc~appgver_f943586352948191a3c502d743f8c735",
-  "deployment_id": "appgdep_6b0dd203370c8191bad3c2065c95b785",
+  "source_commit": "19a2b7f3015bb9bbfa3f6514c74e0bc1389ee747",
+  "version_id": "appgprj_6b0dcc36eecc8191a6aa6598e5db23dc~appgver_28e8fe6b99e881919aef6ebaac962d20",
+  "deployment_id": "appgdep_6b0e371aec488191afa31788e2d1af5a",
   "status": "succeeded",
-  "artifact": "RotaMapa_Vitrine_Comercial.zip",
-  "artifact_sha256": "b047bb59ea83ead0ed54b8e99467da2d6160c7308d20a97046fc649b7f57fa87",
+  "artifact": "RotaMapa_Vitrine_Checkout.zip",
+  "artifact_sha256": "90102bf917b95e3e1d9cf62fac99aa987ca306fb065644be130152b69d4a1045",
   "app_changed": false,
   "database_changed": false,
   "validation": {
@@ -20,12 +20,21 @@
     "product_screenshots": "Current published RM with synthetic account/customer data, free OSRM/MapLibre/OpenFreeMap route",
     "landing_browser_qa": "Not performed: managed Sites preview infrastructure unavailable"
   },
-  "commercial_limits": "Plan values verified from RM model; no checkout, payment activation, invented testimonials, savings percentages or bank integration.",
+  "commercial_limits": "Checkout presentation adapted from supplied template; all four paid InfinitePay URLs empty; no charges or automatic plan activation.",
   "phone_frame_revision": {
     "scope": "CSS phone frames only",
     "outer_height_per_width": 2.06,
     "image_fit": "contain; full capture, no stretching",
     "status": "published; static checks passed; browser QA unavailable"
   },
-  "caption_revision": "Only .sequence figcaption text-align:center; published"
+  "caption_revision": "Only .sequence figcaption text-align:center; published",
+  "checkout_revision": {
+    "source_zip": "Prompt-Padrao-Checkout-Promocional.zip",
+    "date": "2026-12-01",
+    "options": 5,
+    "configured_payment_links": 0,
+    "functional_tests": 5,
+    "local_links_assets_checked": 48,
+    "browser_qa": "Unavailable in Sites managed preview infrastructure"
+  }
 }
