@@ -11,11 +11,11 @@ Organização solicitada pelo titular em 01/12/2026:
 
 A Vercel hospeda o app e cópias dos arquivos estáticos aprovados da vitrine/checkout. O projeto privado no Sites permanece preservado como fonte da vitrine; não é usado um proxy que contorne a sua autenticação. Atualizações no Sites precisam ser incorporadas à cópia antes de publicar no domínio.
 
-## DNS — ação pendente no provedor
+## DNS — confirmado em 01/12/2026
 
-Domínio associado e propriedade verificada na Vercel. Nameservers atuais na Cloudflare. Não há conector Cloudflare disponível nesta sessão.
+Domínio associado e propriedade verificada na Vercel. Titular criou o registro na Cloudflare; Vercel confirmou DNS sem conflito. HTTPS emitido com renovação automática e seis caminhos verificados com HTTP 200. Não há conector Cloudflare disponível nesta sessão.
 
-Criar somente este registro, preservando os demais:
+Registro confirmado, preservando os demais:
 
 - Tipo: CNAME
 - Nome: rotamapa

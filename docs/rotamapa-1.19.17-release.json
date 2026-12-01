@@ -8,18 +8,19 @@
   "customDomain": "rotamapa.dougapps.com.br",
   "domainAssigned": true,
   "domainOwnershipVerified": true,
-  "dnsConfigured": false,
-  "httpsOnCustomDomainVerified": false,
+  "dnsConfigured": true,
+  "httpsOnCustomDomainVerified": true,
   "authenticationRedirectConfiguration": "Requires external verification; unchanged",
   "validation": {
     "publicFileHashes": 308,
     "modelTests": 376,
     "localBrowserCases": 18,
     "publishedBrowserCases": 18,
-    "newOriginAuthGate": 401
+    "newOriginAuthGate": 401,
+    "customDomainHttpPaths": 6,
+    "customDomainBrowserCases": 4
   },
   "limits": [
-    "Custom domain DNS and HTTPS not yet operational/verified",
     "Real OAuth/signup/recovery callbacks on new domain not tested; Supabase allowlist requires review",
     "Maps browser key referrer restrictions require review if present",
     "Synthetic accounts and services only; no real data writes",
@@ -27,5 +28,7 @@
   ],
   "databaseChanges": false,
   "android": "suspended",
-  "rollbackVersion": "1.19.16"
+  "rollbackVersion": "1.19.16",
+  "certificateId": "cert_foXR5PCIbxDJj1h4n5xMw5e8",
+  "customDomainVerifiedAt": "2026-12-01"
 }

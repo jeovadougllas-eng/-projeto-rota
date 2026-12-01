@@ -2,7 +2,7 @@
 
 ## Estado de continuidade
 
-- Etapa atual: Web/PWA 1.19.17 publicada — caminhos unificados e domínio associado. DNS/HTTPS do domínio próprio e retornos Auth dependem de configuração externa. Integração Carteira em Dia em análise; APK/OTA suspensos.
+- Etapa atual: Web/PWA 1.19.17 publicada — caminhos unificados e domínio associado. DNS/HTTPS do domínio próprio confirmados; retornos Auth dependem de conferência externa. Integração Carteira em Dia em análise; APK/OTA suspensos.
 - Conta de continuidade: exclusivamente a conta Codex desta conversa, por decisão posterior do proprietário. Não alternar contas.
 - Branch exclusiva: `dev/rotamapa-atualizacao-integral`.
 - Base: `aebf58353428de586c59cc321032f3e63ce50cee`.
@@ -1396,3 +1396,10 @@ Validação local: npm run check e git diff --check aprovados; suíte de modelos
 
 
 Publicação 1.19.17 concluída: fonte a056e30bbadaf37f897e64eb773eccb703f0d914, deployment dpl_8FJ3judDz1bpoQjU74Rvh4CewKoZ READY/production, aliases antigo e custom associado confirmados. 308 hashes públicos idênticos ao build local; cinco caminhos novos servidos no endereço antigo. Novo Origin do domínio passa à barreira de autenticação (HTTP 401 sem sessão, sem chamada externa). 376 modelos aprovados; 18 cenários publicados validados (16 na primeira rodada e 2 formulários em repetição após corrigir a fixture para permitir GET de arquivos públicos e manter APIs bloqueadas). Nenhum dado real alterado. Servidor local encerrado. Evidência: docs/rotamapa-1.19.17-release.json. Conferência final da Vercel ainda mostra cnames/aValues vazios e misconfigured=true; NÃO declarar domínio operacional, DNS propagado, HTTPS ou login real validados. Pergunta ao titular sobre CNAME pendente. docs/ROTAMAPA-DOMINIO.md contém DNS, retornos Supabase, transição de armazenamento, preservação do link antigo e rollback 1.19.16. Site privado original continua preservado.
+
+
+### 01/12/2026 — DNS salvo pelo titular e HTTPS confirmado
+
+Titular informou registro salvo na Cloudflare. Vercel confirmou CNAME 7495d2f22beeefd7.vercel-dns-017.com, configuredBy=CNAME e misconfigured=false, sem conflitos. Primeira rodada HTTPS falhou (HTTP 503 do proxy e 4 casos de navegador sem acesso), enquanto não havia certificado para o domínio na lista Vercel. Solicitada emissão TLS somente para rotamapa.dougapps.com.br: cert_foXR5PCIbxDJj1h4n5xMw5e8, autoRenew=true, emissão aceita. Após isso, HTTPS padrão com validação retornou 200 e conteúdo esperado em raiz, /vitrine/, /checkout/?plano=executivo-mensal, /login, /cadastro e /recuperar-senha.
+
+Repetidos quatro cenários de navegador no domínio customizado (desktop/celular): formulários corretos e integridade dos recursos, seleção anual, checkout do plano e volta aos planos, todos aprovados. Dados/contas fictícios; sem login real nem gravação no banco. Atualizada evidência docs/rotamapa-1.19.17-release.json. Código/deployment mantidos. Supabase Redirect URLs e, se aplicável, referenciador da chave Google continuam pendentes de conferência externa; não declarar login real ou retorno de e-mails validados. Endereço antigo preservado para sincronizar pendências antes de trocar a PWA instalada.
