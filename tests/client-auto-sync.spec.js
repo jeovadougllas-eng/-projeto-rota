@@ -3,7 +3,7 @@ import {setup} from './fixtures/portfolio-version.js';
 async function initialize(page){await setup(page);await page.evaluate(async()=>{clearTimeout(traxioSyncTimer);traxioSyncTimer=null;await traxioAutoSync();});}
 const remoteNames=page=>page.evaluate(()=>JSON.parse(localStorage.getItem('__version_clients')).map(r=>r.data.name));
 test('manual addition automatically retries while another cloud task is busy',async({page})=>{
- await initialize(page);await page.locator('[data-tab=clientes]').first().click();await page.getByRole('button',{name:'+ Novo cliente',exact:true}).click();
+ await initialize(page);await page.evaluate(()=>RotaMapaTopics.go('clientes','novo'));
  await page.evaluate(()=>cloudBusy=true);await page.locator('#name').fill('Inclusão manual sintética');await page.locator('#saveClient').click();
  await expect(page.locator('#clientSyncStatus')).toContainText('salvo(s) neste aparelho');await page.waitForTimeout(1800);
  expect(await remoteNames(page)).not.toContain('Inclusão manual sintética');await page.evaluate(()=>cloudBusy=false);

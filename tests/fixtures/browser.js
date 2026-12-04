@@ -24,7 +24,7 @@ export async function prepare(page, {authenticated=true, theme='light', records=
       signInWithOAuth:async options=>{window.__oauthCalls.push(options);return{data:{url:'https://identity.example.test/authorize'},error:null};},
       exchangeCodeForSession:async code=>{window.__exchangeCalls.push(code);return {data:{session:{user}},error:null};},
       signOut:async()=>({error:null}),resetPasswordForEmail:async()=>({error:null}),updateUser:async()=>({data:{user},error:null}),signUp:async()=>({data:{user,session:null},error:null})
-    },from:query,rpc:async name=>name==='traxelo_plan_access'?({data:{plan:'pro',beta:true,routeLimit:null,routeCount:0},error:null}):({data:null,error:{message:'Workspace fixture write not configured'}})})};
+    },from:query,rpc:async name=>name==='rotamapa_portfolio_states'?({data:[],error:null}):name==='traxelo_plan_access'?({data:{plan:'pro',beta:true,routeLimit:null,routeCount:0},error:null}):({data:null,error:{message:'Workspace fixture write not configured'}})})};
     // Real service-worker controlled navigations can bypass page-level CDN routing.
     // Keep this test-only SDK double authoritative; never initialize a real account.
     if(lockAuthFixture){const fixture=window.supabase;Object.defineProperty(window,'supabase',{configurable:true,get:()=>fixture,set:()=>{}});}

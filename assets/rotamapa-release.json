@@ -1,9 +1,10 @@
 {
-  "version": "1.19.17",
+  "version": "1.19.18",
   "channel": "Atualização de testes",
   "supportEmail": "suporte@rotamapa.example",
   "supportDemo": true,
   "notes": [
+    "Sincronização confere o estado da carteira antes de enviar clientes e pausa na primeira recusa definitiva. Pendências locais e pins preservados; lista de carteiras atualizada ao reconectar ou retornar ao app.",
     "Preparação do domínio rotamapa.dougapps.com.br: aplicativo na raiz, vitrine e checkout em caminhos próprios, acesso por /login, /cadastro e /recuperar-senha. Endereço anterior preservado para sincronização e transição segura.",
     "Clientes: exportar toda a carteira ou selecionados em Excel, CSV e PDF. Atalho para completar todos os cadastros pela BrasilAPI, preenchendo somente dados ausentes e preservando informações existentes e localizações confirmadas.",
     "Cadastro por CNPJ usa a API pública BrasilAPI para completar endereço, nome fantasia e contatos disponíveis, na ficha, consulta em lote e Bússola. Dados manuais e pins preservados; consultas antigas mantêm a fonte original.",

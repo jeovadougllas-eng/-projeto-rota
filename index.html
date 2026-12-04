@@ -802,7 +802,10 @@ function traxioReadBase(userId){
  try{const obj=JSON.parse(localStorage.getItem(RotaMapaPortfolioScope.key(TRAXIO_SYNC_BASE+userId,userId))||'{}');return obj&&typeof obj==='object'&&!Array.isArray(obj)?obj:{}}catch{return {}}
 }
 function traxioWriteBase(userId,base){localStorage.setItem(RotaMapaPortfolioScope.key(TRAXIO_SYNC_BASE+userId,userId),JSON.stringify(base))}
-let traxioSyncRetry=15000;
+let traxioSyncRetry=15000,traxioSyncBlocked=null;
+function traxioPermanentSyncError(error){return error?.portfolioInactive||error?.code==='42501'||error?.status===403||/carteira (arquivada|excluída|indisponível)/i.test(error?.message||'');}
+function traxioPausedSyncMessage(){return 'Envio pausado: esta carteira está indisponível ou sem permissão de gravação. Seus dados pendentes continuam neste aparelho. Abra o gerenciamento de carteiras para revisar.';}
+window.addEventListener('rotamapa:portfolios-synced',event=>{const d=event.detail;if(traxioSyncBlocked&&d?.owner===traxioSyncBlocked.owner&&d.portfolio===traxioSyncBlocked.portfolio&&!d.state){traxioSyncBlocked=null;traxioScheduleSync(200);}});
 function traxioPendingClients(){
  const owner=localStorage.getItem(TRAXIO_SYNC_OWNER)||RotaMapaPortfolioScope.loadedOwner;
  if(document.body.classList.contains('auth-locked'))return 0;
@@ -816,7 +819,7 @@ function traxioClientSyncStatus(message=''){
  if(document.body.classList.contains('auth-locked')){el.textContent='';const registry=$('clientRegistrySyncStatus');if(registry)registry.textContent='';return;}
  const pending=traxioPendingClients();
  const registry=$('clientRegistrySyncStatus')||document.createElement('p');if(!registry.id){registry.id='clientRegistrySyncStatus';registry.className='muted';registry.setAttribute('role','status');$('clientList').before(registry);}
- el.textContent=message||(pending?(pending+' cadastro(s) salvo(s) neste aparelho. '+(!navigator.onLine?'Sem internet: envio automático ao reconectar.':traxioSyncRunning?'Sincronizando com sua conta…':'Envio automático pendente. Pode continuar usando o app.')):'Clientes sincronizados com sua conta.');registry.textContent=el.textContent;
+ el.textContent=message||(window.RotaMapaPortfolios?.state?.()||traxioSyncBlocked&&traxioSyncBlocked.owner===localStorage.getItem(TRAXIO_SYNC_OWNER)&&traxioSyncBlocked.portfolio===RotaMapaPortfolioScope.loadedId?traxioPausedSyncMessage():'')||(pending?(pending+' cadastro(s) salvo(s) neste aparelho. '+(!navigator.onLine?'Sem internet: envio automático ao reconectar.':traxioSyncRunning?'Sincronizando com sua conta…':'Envio automático pendente. Pode continuar usando o app.')):'Clientes sincronizados com sua conta.');registry.textContent=el.textContent;
 }
 function traxioScheduleSync(delay=1200){
  traxioClientSyncStatus();
@@ -827,7 +830,7 @@ function traxioScheduleSync(delay=1200){
  traxioSyncTimer=setTimeout(()=>{
   traxioSyncTimer=null;traxioSyncDue=Infinity;
   if(traxioSyncRunning){traxioSyncRequested=true;return;}
-  traxioAutoSync().catch(e=>{cloudNotice('Sincronização: '+(e.message||e)+'. Dados salvos neste aparelho; nova tentativa automática.',true);});
+  traxioAutoSync().catch(e=>{cloudNotice('Sincronização: '+(e.message||e)+'. Dados salvos neste aparelho.'+(traxioPermanentSyncError(e)?' Envio pausado para revisão.':' Nova tentativa automática.'),true);});
  },delay);
 }
 async function traxioAutoSync({onlyIds=null}={}){
@@ -839,13 +842,16 @@ async function traxioAutoSync({onlyIds=null}={}){
  const portfolio=RotaMapaPortfolioScope.loadedId;
  let inserted=0,updated=0,received=0,conflicts=0,failed=0,failureMessage='';
  let userId;
- const guard=()=>{if(document.body.classList.contains('auth-locked')||RotaMapaPortfolioScope.loadedId!==portfolio||RotaMapaPortfolioScope.loadedOwner&&RotaMapaPortfolioScope.loadedOwner!==userId||RotaMapaPortfolioScope.active(userId)!==portfolio||localStorage.getItem(TRAXIO_SYNC_OWNER)!==userId)throw Error('A conta ou a carteira mudou. O envio permanece salvo na carteira original.');};
+ const guard=()=>{window.RotaMapaPortfolios?.assertActive();if(document.body.classList.contains('auth-locked')||RotaMapaPortfolioScope.loadedId!==portfolio||RotaMapaPortfolioScope.loadedOwner&&RotaMapaPortfolioScope.loadedOwner!==userId||RotaMapaPortfolioScope.active(userId)!==portfolio||localStorage.getItem(TRAXIO_SYNC_OWNER)!==userId)throw Error('A conta ou a carteira mudou. O envio permanece salvo na carteira original.');};
  try{
   userId=await cloudIdentity();
   const owner=localStorage.getItem(TRAXIO_SYNC_OWNER);
   if(owner&&owner!==userId){failureMessage='Sincronização bloqueada: confira a conta deste aparelho.';cloudNotice('Sincronização automática bloqueada: este navegador foi associado a outra conta. Exporte o backup e revise a troca de conta.',true);return}
   if(!owner)localStorage.setItem(TRAXIO_SYNC_OWNER,userId);
+  if(!window.RotaMapaPortfolios?.checkWritable)throw Error('Aguarde a conferência das carteiras antes de sincronizar.');
+  await RotaMapaPortfolios.checkWritable(userId);
   guard();
+  if(traxioSyncBlocked?.owner===userId&&traxioSyncBlocked.portfolio===portfolio){failureMessage=traxioPausedSyncMessage();return;}
   const baseline=traxioReadBase(userId);
   const remote=await cloudReadAll(userId);guard();
   const remoteById=new Map(remote.map(r=>[String(r.local_id),r]));
@@ -853,6 +859,7 @@ async function traxioAutoSync({onlyIds=null}={}){
   const localById=new Map(snapshot.map(c=>[String(c.id),c]));
   const pendingReceive=[],pendingInactive=[];
   for(const r of remote){
+   guard();
    const id=String(r.local_id||'');
    if(selected&&!selected.has(id))continue;
    if(!id||r.deleted_at||!r.data||typeof r.data!=='object'||Array.isArray(r.data)||typeof r.data.name!=='string')continue;
@@ -892,11 +899,12 @@ async function traxioAutoSync({onlyIds=null}={}){
   }
   // Novos cadastros locais: INSERT somente quando não existe registro na nuvem.
   for(const c of snapshot){
+   guard();
    const id=String(c.id||'');
    if(!id||remoteById.has(id)||baseline[id])continue;
    const row=cloudRow(c,userId);
    const {data,error}=await authClient.from('clients').insert(row).select('revision').single();
-   guard();if(error){failed++;continue}
+   guard();if(error){if(traxioPermanentSyncError(error))throw error;failed++;continue}
    baseline[id]={hash:cloudCanonical(c),revision:Number(data.revision)};traxioWriteBase(userId,baseline);inserted++;
   }
   if(pendingReceive.length||pendingInactive.length){
@@ -918,8 +926,8 @@ async function traxioAutoSync({onlyIds=null}={}){
   guard();traxioWriteBase(userId,baseline);
   if(failed){traxioScheduleSync(traxioSyncRetry);traxioSyncRetry=Math.min(traxioSyncRetry*2,60000);}else traxioSyncRetry=15000;
   cloudNotice('Automática: '+inserted+' enviados, '+updated+' atualizados, '+received+' recebidos, '+conflicts+' conflitos protegidos.'+(conflicts?' Nenhum conflito foi sobrescrito.':'')+(failed?' '+failed+' envio(s) pendente(s); nova tentativa automática.':''),conflicts>0||failed>0);
- }catch(error){failureMessage='Não foi possível confirmar a sincronização. Dados locais preservados; nova tentativa automática.';traxioScheduleSync(traxioSyncRetry);traxioSyncRetry=Math.min(traxioSyncRetry*2,60000);throw error;
- }finally{traxioSyncRunning=false;traxioClientSyncStatus(failureMessage||(conflicts?'Há divergências de clientes que precisam de revisão. Os dados locais foram preservados.':''));if(traxioSyncRequested){traxioSyncRequested=false;traxioScheduleSync(200);}}
+ }catch(error){if(traxioPermanentSyncError(error)){traxioSyncBlocked={owner:userId,portfolio};traxioSyncRequested=false;clearTimeout(traxioSyncTimer);traxioSyncTimer=null;traxioSyncDue=Infinity;failureMessage=traxioPausedSyncMessage();try{await window.RotaMapaPortfolios?.refreshStates(userId);}catch{}cloudNotice(failureMessage,true);return;}failureMessage='Não foi possível confirmar a sincronização. Dados locais preservados; nova tentativa automática.';traxioScheduleSync(traxioSyncRetry);traxioSyncRetry=Math.min(traxioSyncRetry*2,60000);throw error;
+ }finally{traxioSyncRunning=false;traxioClientSyncStatus(failureMessage||(conflicts?'Há divergências de clientes que precisam de revisão. Os dados locais foram preservados.':''));if(traxioSyncRequested){traxioSyncRequested=false;if(!traxioSyncBlocked)traxioScheduleSync(200);}}
 
 }
 window.addEventListener('online',()=>traxioScheduleSync(200));
