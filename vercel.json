@@ -322,5 +322,8 @@
       "source": "/recuperar-senha",
       "destination": "/index.html"
     }
-  ]
+  ],
+  "framework": null,
+  "buildCommand": "node scripts/build-public-runtime.mjs",
+  "outputDirectory": "preview-runtime"
 }
