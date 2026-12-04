@@ -1,0 +1,27 @@
+{
+  "version": "1.19.18",
+  "target": "production",
+  "status": "READY",
+  "sourceCommit": "319c09abdd084c5795778e0a20e97cb7074392a4",
+  "deploymentId": "dpl_H8pCE3MjD7GeJtM1x6a9F7hF7iVZ",
+  "url": "https://rotamapa.dougapps.com.br/",
+  "validation": {
+    "modelTests": 376,
+    "localSyncBrowserCases": 62,
+    "localPwaUpdateCases": 8,
+    "publishedSyncBrowserCases": 18,
+    "publicIntegrityChecks": 5,
+    "offlineManifestFiles": 276,
+    "httpRoutesChecked": 4
+  },
+  "dataChanges": false,
+  "databaseMigrations": false,
+  "android": "suspended",
+  "rollbackDeployment": "dpl_3UAPfhhJd8krpnKjzTAQTGdfKhzy",
+  "limits": [
+    "Synthetic accounts and services; no real account login or production data writes",
+    "Physical Safari/iPhone not certified",
+    "Existing installed clients need to receive/apply the PWA update",
+    "Runtime log monitoring after real user reconnection not yet performed"
+  ]
+}
