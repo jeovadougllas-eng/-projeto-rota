@@ -1,9 +1,10 @@
 {
-  "version": "1.19.18",
+  "version": "1.19.19",
   "channel": "Atualização de testes",
   "supportEmail": "suporte@rotamapa.example",
   "supportDemo": true,
   "notes": [
+    "Notificações: Apagar tudo inclui avisos de faturamento após sete dias, mesmo sem conferência. Aviso pode ser apagado individualmente ou por gesto; pedido, status e valores são preservados.",
     "Sincronização confere o estado da carteira antes de enviar clientes e pausa na primeira recusa definitiva. Pendências locais e pins preservados; lista de carteiras atualizada ao reconectar ou retornar ao app.",
     "Preparação do domínio rotamapa.dougapps.com.br: aplicativo na raiz, vitrine e checkout em caminhos próprios, acesso por /login, /cadastro e /recuperar-senha. Endereço anterior preservado para sincronização e transição segura.",
     "Clientes: exportar toda a carteira ou selecionados em Excel, CSV e PDF. Atalho para completar todos os cadastros pela BrasilAPI, preenchendo somente dados ausentes e preservando informações existentes e localizações confirmadas.",

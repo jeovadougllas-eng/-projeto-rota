@@ -35,5 +35,11 @@ function manualConfirmation(s,{owner,date,invoiceNumber='',note='',now=Date.now(
  M.sale(s);M.integer(s.totalCents,1,9000000000000,'Total faturado');
  return {version:1,state:'invoiced',method:'owner_confirmation',confirmedBy:owner,confirmedAt:new Date(now).toISOString(),totalCents:s.totalCents,invoiceDate:date,invoiceNumber,note:note.trim()||'Faturamento conferido e confirmado pelo titular.'};
 }
-root.RotaMapaBillingModel={manualConfirmation,DAY,registration,settlement,validate,receipts,amounts,hasOrderInMonth,exportSales};
+// Dismissing a notice never settles or removes its sale.
+function notification(row,now=Date.now()){
+ const s=row.sale||{},started=[s.registeredAt,s.recordedAt,s.date&&s.date+'T12:00:00-03:00'].map(value=>Date.parse(value)).find(Number.isFinite);
+ const deadline=Number.isFinite(row.deadline)?row.deadline:started+7*DAY;
+ return {key:'billing|'+s.id+'|'+(row.index??'manual')+'|'+started,deadline,canDismiss:['pending','archived'].includes(row.state)&&Number.isFinite(deadline)&&now>=deadline};
+}
+root.RotaMapaBillingModel={notification,manualConfirmation,DAY,registration,settlement,validate,receipts,amounts,hasOrderInMonth,exportSales};
 })(globalThis);
