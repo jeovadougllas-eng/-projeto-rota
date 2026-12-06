@@ -1,0 +1,23 @@
+{
+  "version": "1.19.19",
+  "sourceCommit": "7735159216712b4ec32acc4bfcdfc8de922948b9",
+  "deploymentId": "dpl_63W7hpVSrJtUga6WZCdP1hA6Ptsk",
+  "target": "production",
+  "status": "READY",
+  "url": "https://rotamapa.dougapps.com.br/",
+  "validation": {
+    "modelTests": 377,
+    "localBrowserCases": 10,
+    "publishedBrowserCases": 10,
+    "publicIntegrityChecks": 6
+  },
+  "databaseMigrations": false,
+  "realSalesModified": false,
+  "android": "suspended",
+  "rollbackDeployment": "dpl_H8pCE3MjD7GeJtM1x6a9F7hF7iVZ",
+  "limits": [
+    "Dismissals are local to the current device/browser and scoped by account and portfolio",
+    "Physical Safari/device not certified",
+    "Installed PWA must receive/apply update"
+  ]
+}
