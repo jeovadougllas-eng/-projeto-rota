@@ -1,0 +1,35 @@
+{
+  "version": "1.19.20",
+  "sourceCommit": "ab078503fb58352e4299f1310bb5412771ee4483",
+  "deploymentId": "dpl_HvGjqxvMwc1zA4WUNgzjLjoFSZSq",
+  "target": "production",
+  "status": "READY",
+  "url": "https://rotamapa.dougapps.com.br/",
+  "validation": {
+    "modelTests": 382,
+    "localBrowserRegressionCases": 34,
+    "additionalPhoneLightCases": 8,
+    "publishedBrowserCases": 8,
+    "publicIntegrityChecks": 7,
+    "syntheticDatabaseBatch": 120,
+    "maxConcurrentPublicRequests": 4,
+    "databaseNetwork": "disabled; cron and net simulated",
+    "realCustomerQueries": 0,
+    "productionJobsAfterTests": 0,
+    "productionTasksAfterTests": 0,
+    "productionSchedulerIdle": true,
+    "advisorsUnchanged": true
+  },
+  "databaseMigration": "20261208113139_durable_company_lookup_queue.sql",
+  "realCustomerWrites": false,
+  "android": "suspended",
+  "rollbackDeployment": "dpl_63W7hpVSrJtUga6WZCdP1hA6Ptsk",
+  "limits": [
+    "Server persists public results while browser is closed; existing client model applies missing fields when wallet reopens",
+    "Provider latency and rate limits determine duration; one to two minutes not guaranteed or measured in production",
+    "Shared concurrency four, 24h public cache; 2000 targets per job, 4000 tasks per account/day, 20000 outbound requests globally/day",
+    "120-CNPJ test uses synthetic local responses, not a live provider benchmark",
+    "Pause does not abort HTTP requests already dispatched",
+    "Physical Safari/device not certified; installed PWA must receive/apply update"
+  ]
+}
