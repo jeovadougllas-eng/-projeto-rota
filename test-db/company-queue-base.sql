@@ -1,0 +1,16 @@
+CREATE SCHEMA rotamapa_private;
+GRANT USAGE ON SCHEMA rotamapa_private TO authenticated;
+CREATE TABLE public.rotamapa_portfolios(id uuid PRIMARY KEY,user_id uuid);
+ALTER TABLE public.clients ADD COLUMN portfolio_id uuid;
+CREATE TABLE rotamapa_private.portfolio_lifecycle(user_id uuid,portfolio_id uuid,state text);
+INSERT INTO public.rotamapa_portfolios VALUES('10000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000001'),('10000000-0000-4000-8000-000000000002','00000000-0000-4000-8000-000000000002');
+UPDATE public.clients SET portfolio_id='10000000-0000-4000-8000-000000000001';
+CREATE SCHEMA net;
+CREATE TABLE net._http_response(id bigint,status_code integer,content_type text,content text,error_msg text);
+CREATE TABLE net.sent(id bigserial,url text);
+CREATE FUNCTION net.http_get(url text,params jsonb DEFAULT '{}',headers jsonb DEFAULT '{}',timeout_milliseconds integer DEFAULT 2000) RETURNS bigint LANGUAGE sql AS $$INSERT INTO net.sent(url) VALUES(url) RETURNING id$$;
+CREATE SCHEMA cron;
+CREATE TABLE cron.job(jobid bigserial,jobname text,active boolean DEFAULT true);
+CREATE TABLE cron.job_run_details(jobid bigint,end_time timestamptz);
+CREATE FUNCTION cron.schedule(text,text,text) RETURNS bigint LANGUAGE sql AS $$INSERT INTO cron.job(jobname) VALUES($1) RETURNING jobid$$;
+CREATE FUNCTION cron.alter_job(job_id bigint,active boolean) RETURNS void LANGUAGE sql AS $$UPDATE cron.job SET active=$2 WHERE jobid=$1$$;
