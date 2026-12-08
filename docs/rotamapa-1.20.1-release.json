@@ -1,0 +1,50 @@
+{
+  "version": "1.20.1",
+  "sourceCommit": "68bbab7f77deccf6874ef484aedaf40693f302f5",
+  "deploymentId": "dpl_FVTLZFNLijr2c4dZEBdbgo5Fz1KD",
+  "status": "READY",
+  "target": "production",
+  "url": "https://rotamapa.dougapps.com.br/",
+  "validation": {
+    "modelTests": 403,
+    "phoneBrowserRegressionCases": 37,
+    "focusedDesktopAndPhoneCases": 10,
+    "publishedBrowserCases": 5,
+    "publicIntegrityChecks": 7,
+    "databaseTests": "synthetic isolated Postgres, HTTP disabled",
+    "criticalAdvisors": 0
+  },
+  "authorizedRepairAudit": {
+    "activeClients": 130,
+    "confirmedPointsBeforeAndAfter": 128,
+    "missingPointsBeforeAndAfter": 2,
+    "expiredConfirmedBefore": 48,
+    "confirmedPointsSubjectToExpiryAfter": 0,
+    "privateSnapshots": 128,
+    "coordinateChanges": 0,
+    "businessFieldChanges": 0,
+    "newGeocodingCalls": 0
+  },
+  "migrations": [
+    "20261208215856_durable_confirmed_client_locations.sql",
+    "20261208221518_location_snapshot_lifecycle.sql"
+  ],
+  "policy": "Manually confirmed and address-validated business points do not expire; raw unconfirmed provider suggestions remain temporary",
+  "preserved": [
+    "Client IDs, coordinates, names, CNPJ, contacts and notes",
+    "Explicit newer user clears and manual moves",
+    "Inactive/deleted customer and wallet state",
+    "Account and wallet isolation, RLS and revision controls",
+    "Existing Google matching criteria, quotas, map UI and navigation",
+    "Existing payment configuration and membership grants"
+  ],
+  "limits": [
+    "Tablet recovery requires preserved local historical records with matching CNPJ/address; no confirmation is invented",
+    "Newly imported customers with no lookup yet remain pending until located",
+    "Physical tablets/Safari not remotely certified",
+    "Installed PWA must receive/apply update and synchronize online",
+    "Do not remove browser data or uninstall when local recovery may be needed",
+    "Rollback must preserve durable-point backend guards and later user edits"
+  ],
+  "android": "suspended"
+}
