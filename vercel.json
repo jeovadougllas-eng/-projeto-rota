@@ -266,6 +266,19 @@
           "value": "no-store"
         }
       ]
+    },
+    {
+      "source": "/checkout/(.*)",
+      "headers": [
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
     }
   ],
   "functions": {
@@ -280,6 +293,15 @@
     },
     "api/cnpj-biz.js": {
       "maxDuration": 45
+    },
+    "api/billing.js": {
+      "maxDuration": 60
+    },
+    "api/mercadopago-webhook.js": {
+      "maxDuration": 60
+    },
+    "api/billing-worker.js": {
+      "maxDuration": 60
     }
   },
   "redirects": [

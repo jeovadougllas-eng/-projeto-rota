@@ -23,15 +23,15 @@
   <h1>Confira seu plano</h1>
   <div class="checkout-grid">
     <section class="checkout-panel checkout-form" aria-labelledby="payment-title">
-      <h2 id="payment-title" class="payment-title"><span id="payment-heading">Pagamento pela</span> <img id="payment-provider" src="infinitepay.svg" alt="InfinitePay" width="972" height="200"></h2>
-      <p id="payment-description">Confira seu plano e continue para o pagamento na InfinitePay.</p><ul id="checkout-features" class="checkout-features"></ul><p class="checkout-note" id="payment-note">Esta página não coleta dados de cartão nem confirma pagamento, recorrência ou ativação do plano.</p>
+      <h2 id="payment-title" class="payment-title"><span id="payment-heading">Pagamento pela</span> <span id="payment-provider">Mercado Pago</span></h2>
+      <p id="payment-description">Confira seu plano e continue para o pagamento no Mercado Pago.</p><ul id="checkout-features" class="checkout-features"></ul><p class="checkout-note" id="payment-note">Esta página não coleta dados de cartão nem confirma pagamento, recorrência ou ativação do plano.</p>
     </section>
     <section class="checkout-panel checkout-summary" aria-labelledby="summary-title">
       <h2 id="summary-title">Resumo do pedido</h2>
       <p class="checkout-product">RotaMapa</p>
       <p class="checkout-plan" id="checkout-plan"></p>
       <p class="checkout-price"><strong id="checkout-value"></strong> <span id="checkout-period"></span></p>
-      <a class="button gold glow checkout-button" hidden>Continuar para pagamento</a><a id="checkout-free" class="button gold glow checkout-button" href="/cadastro" hidden>Criar minha conta grátis</a>
+      <form id="checkout-form" hidden><label>Seu nome<input name="name" autocomplete="name" maxlength="150"></label><label>E-mail para receber seu acesso<input name="email" type="email" autocomplete="email" required maxlength="320"></label><p>Use este mesmo e-mail para cadastrar ou acessar sua conta no RM.</p><label class="checkout-terms"><input name="terms" type="checkbox" required> Li e aceito os <a href="/termos.html" target="_blank" rel="noopener">Termos de Serviço</a> e a <a href="/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</label><button type="submit" class="button gold glow checkout-button">Continuar para pagamento</button></form><a id="checkout-free" class="button gold glow checkout-button" href="/cadastro" hidden>Criar minha conta grátis</a>
       <p id="checkout-status" class="checkout-status" role="status" aria-live="polite"></p>
     </section>
   </div>

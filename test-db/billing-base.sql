@@ -1,0 +1,23 @@
+CREATE SCHEMA rotamapa_private;
+CREATE SCHEMA traxelo_private;
+GRANT USAGE ON SCHEMA rotamapa_private,traxelo_private TO authenticated;
+ALTER TABLE auth.users ADD COLUMN created_at timestamptz DEFAULT now(),ADD COLUMN email text,ADD COLUMN email_confirmed_at timestamptz,ADD COLUMN raw_app_meta_data jsonb DEFAULT '{}';
+UPDATE auth.users SET email=CASE WHEN id::text LIKE '%0001' THEN 'buyer@example.test' ELSE 'other@example.test' END,email_confirmed_at=now();
+CREATE TABLE public.traxelo_plan_grants(user_id uuid PRIMARY KEY,plan text,expires_at timestamptz);
+CREATE TABLE public.traxelo_release_access(singleton boolean,beta_pro boolean);
+INSERT INTO public.traxelo_release_access VALUES(true,false);
+CREATE TABLE rotamapa_private.qa_accounts(user_id uuid,plan text,expires_at timestamptz);
+CREATE TABLE rotamapa_private.qa_operators(user_id uuid);
+CREATE TABLE rotamapa_private.insider_memberships(user_id uuid);
+CREATE TABLE public.traxelo_workspace_items(user_id uuid,kind text,deleted boolean);
+CREATE TABLE public.rotamapa_portfolios(id uuid,user_id uuid);
+CREATE TABLE rotamapa_private.portfolio_lifecycle(user_id uuid,portfolio_id uuid,state text);
+GRANT USAGE ON SCHEMA test TO service_role;
+
+CREATE SCHEMA net;
+CREATE FUNCTION net.http_post(url text,body jsonb,headers jsonb,timeout_milliseconds integer) RETURNS bigint LANGUAGE sql AS $$SELECT 1::bigint$$;
+CREATE SCHEMA cron;
+CREATE TABLE cron.job(jobid bigserial,jobname text,active boolean DEFAULT true);
+CREATE TABLE cron.job_run_details(jobid bigint,end_time timestamptz);
+CREATE FUNCTION cron.schedule(text,text,text) RETURNS bigint LANGUAGE sql AS $$INSERT INTO cron.job(jobname) VALUES($1) RETURNING jobid$$;
+CREATE FUNCTION cron.alter_job(job_id bigint,active boolean) RETURNS void LANGUAGE sql AS $$UPDATE cron.job SET active=$2 WHERE jobid=$1$$;

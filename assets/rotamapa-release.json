@@ -1,9 +1,10 @@
 {
-  "version": "1.19.20",
+  "version": "1.20.0",
   "channel": "Atualização de testes",
   "supportEmail": "suporte@rotamapa.example",
   "supportDemo": true,
   "notes": [
+    "Preparação Mercado Pago: checkout identificado, confirmação de pagamento no servidor, acesso por e-mail e cadastro, períodos pagos e cancelamento de renovação. Contratação bloqueada até configurar planos/credenciais e validar pagamento e e-mail reais. Acessos existentes preservados; novas contas começam no Essencial.",
     "Consulta de CNPJs em lote no servidor: continua com o app fechado, reutiliza resultados recentes e permite pausar e retomar. Ao reabrir a carteira, completa somente campos vazios e preserva dados manuais e localizações. Velocidade depende da fonte pública.",
     "Notificações: Apagar tudo inclui avisos de faturamento após sete dias, mesmo sem conferência. Aviso pode ser apagado individualmente ou por gesto; pedido, status e valores são preservados.",
     "Sincronização confere o estado da carteira antes de enviar clientes e pausa na primeira recusa definitiva. Pendências locais e pins preservados; lista de carteiras atualizada ao reconectar ou retornar ao app.",
