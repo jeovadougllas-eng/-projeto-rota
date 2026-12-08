@@ -1,0 +1,47 @@
+{
+  "version": "1.20.0",
+  "sourceCommit": "2e53558325ebf44adf106306a376fdcf793faf12",
+  "deploymentId": "dpl_DLEgtLxPP5gX8coSxLvim4kCru7k",
+  "target": "production",
+  "status": "READY",
+  "url": "https://rotamapa.dougapps.com.br/",
+  "commercialActivation": "blocked_pending_provider_configuration_and_end_to_end_validation",
+  "validation": {
+    "modelTests": 396,
+    "newBillingModelCases": 14,
+    "localBrowserCases": 30,
+    "publishedBrowserCases": 10,
+    "publicIntegrityChecks": 10,
+    "concurrentDuplicateDeliveries": 8,
+    "duplicateResult": "one charge, one period",
+    "databaseNetwork": "disabled; cron and net simulated",
+    "providerTests": "simulated; real Mercado Pago sandbox not run",
+    "smtpDelivery": "not certified",
+    "productionOrdersAfterTests": 0,
+    "productionPaymentsAfterTests": 0,
+    "productionMailAfterTests": 0,
+    "productionMailSchedulerIdle": true,
+    "allFourPaidPlansUnavailable": true,
+    "advisorsUnchanged": true
+  },
+  "databaseMigration": "20261208124635_verified_mercadopago_billing.sql",
+  "realCustomerWrites": false,
+  "realChargesOrEmailsSent": false,
+  "android": "suspended",
+  "rollbackBeforeSales": "dpl_HvGjqxvMwc1zA4WUNgzjLjoFSZSq",
+  "remainingExternalSetup": [
+    "Mercado Pago production credentials and application webhook signing secret",
+    "Official plan links/IDs and commercial conditions matching advertised amounts",
+    "Payment, subscription and recurring-charge notifications",
+    "Supabase SMTP sender, quotas and approved access redirect",
+    "Isolated provider sandbox and controlled email end-to-end validation before paid launch"
+  ],
+  "limits": [
+    "No production charges were created; production checkout remains blocked",
+    "Existing beta access preserved; new users receive Free until a verified paid period applies",
+    "Annual installment interest and approval depend on Mercado Pago account settings",
+    "Email retries are at least once; a crash may duplicate an email without duplicating access",
+    "After sales begin, retain billing endpoints and paid ledger through hotfixes/rollbacks",
+    "Physical Safari/device not certified"
+  ]
+}
