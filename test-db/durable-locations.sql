@@ -1,0 +1,16 @@
+SELECT test.ensure((SELECT count(*)=1 FROM rotamapa_private.location_repair_snapshots),'Original snapshotted privately');
+SELECT test.ensure(NOT has_table_privilege('authenticated','rotamapa_private.location_repair_snapshots','SELECT'),'Recovery snapshots private');
+SELECT test.ensure((SELECT data->>'locationSource'='verified_address' AND NOT data ? 'googleExpiresAt' AND NOT data ? 'googleDerived' AND data->>'notes'='Preservar' FROM public.clients WHERE local_id='old'),'Confirmed address kept without expiry');
+SELECT test.ensure(rotamapa_private.google_clean((SELECT data FROM public.clients WHERE local_id='old'),'2099-01-01')->>'lat'='-5.8','Confirmed point does not expire');
+SELECT test.ensure(rotamapa_private.google_clean('{"lat":-5.8,"lon":-35.2,"provider":"google_places","googleExpiresAt":"2020-01-01"}','2099-01-01')->'lat'='null'::jsonb,'Unconfirmed raw suggestions still expire');
+SELECT test.ensure(rotamapa_private.google_clean('{"lat":-5.8,"lon":-35.2,"locationVerification":"manual_reviewed","googleDerived":true,"googleExpiresAt":"2020-01-01"}','2099-01-01')->>'lat'='-5.8','Manual unchanged Google suggestion remains confirmed');
+UPDATE public.clients SET data=data||'{"lat":null,"lon":null,"locationVerification":"pending","googleDerived":true,"googleExpiresAt":"2020-01-01","notes":"Nova anotação"}',latitude=NULL,longitude=NULL WHERE local_id='old';
+SELECT test.ensure((SELECT data->>'lat'='-5.8' AND latitude=-5.8 AND data->>'locationVerification'='automatic_housenumber' AND data->>'notes'='Nova anotação' FROM public.clients WHERE local_id='old'),'Old app cleanup cannot erase pin; business edits remain');
+UPDATE public.clients SET data=data||jsonb_build_object('lat',null,'lon',null,'locationVerification','pending','locationClearedAt',now()) WHERE local_id='old';
+SELECT test.ensure((SELECT data->'lat'='null'::jsonb AND latitude IS NULL FROM public.clients WHERE local_id='old'),'Explicit user clear is respected');
+UPDATE public.clients SET data=data||jsonb_build_object('lat',-5.9,'lon',-35.3,'locationVerification','manual_reviewed','locationSource','google_confirmed','googleDerived',true,'googleExpiresAt','2020-01-01','locationConfirmedAt',now()) WHERE local_id='old';
+SELECT test.ensure((SELECT data->>'lat'='-5.9' AND latitude=-5.9 AND data->>'locationSource'='manual_confirmation' FROM public.clients WHERE local_id='old'),'Intentional movement persists without expiry');
+SELECT test.ensure(rotamapa_private.google_clean((SELECT data FROM public.clients WHERE local_id='old'),'2099-01-01')->>'lat'='-5.9','New manual point remains forever');
+SELECT test.ensure(NOT rotamapa_private.location_is_confirmed('{"lat":null,"lon":null,"locationVerification":"manual_reviewed"}'),'Missing coordinate is not falsely confirmed');
+DELETE FROM public.clients WHERE local_id='old';
+SELECT test.ensure((SELECT count(*)=0 FROM rotamapa_private.location_repair_snapshots),'Intentional customer deletion removes the incident snapshot');

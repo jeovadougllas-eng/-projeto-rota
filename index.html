@@ -144,7 +144,7 @@ async function geocodeOneSelected(c,{force=false,lookup=null}={}){
   let record=null,candidate=null;
   if(result.status==='matched'){
    const point=result.best;if(!valid(point?.lat,point?.lon))throw Error('O serviço não retornou uma posição válida.');
-   record={...current,lat:point.lat,lon:point.lon,locationVerification:'automatic_housenumber',locationSource:point.provider,...RotaMapaGoogleModel.metadata(point),locationMatchedAt:new Date().toISOString(),locationEvidence:{...point,query:result.query}};delete record.locationCandidate;if(!RotaMapaGoogleModel.automatic(point)){delete record.googleExpiresAt;delete record.googlePlaceId;delete record.googleDerived;}
+   record={...current,lat:point.lat,lon:point.lon,locationVerification:'automatic_housenumber',locationSource:point.provider,...RotaMapaGoogleModel.metadata(point),locationMatchedAt:new Date().toISOString(),locationEvidence:{...point,query:result.query}};record=RotaMapaGoogleModel.persist(record);delete record.locationCandidate;if(!RotaMapaGoogleModel.automatic(point)){delete record.googleExpiresAt;delete record.googlePlaceId;delete record.googleDerived;}
   }else if(result.best){candidate={...result.best,error:result.reason,query:result.query,fingerprint};record={...current,locationCandidate:candidate};}
   if(record)delete record.locationSearchIssue;
   if(!record&&result.status==='not_found'){const issue={error:result.reason||'Endereço não encontrado. Confira CEP, rua e número.',fingerprint,status:'not_found',attemptedAt:new Date().toISOString()};candidate=current.locationCandidate?.fingerprint===fingerprint?current.locationCandidate:issue;record={...current,locationSearchIssue:issue};}
@@ -856,6 +856,25 @@ async function traxioAutoSync({onlyIds=null}={}){
   const baseline=traxioReadBase(userId);
   const remote=await cloudReadAll(userId);guard();
   const remoteById=new Map(remote.map(r=>[String(r.local_id),r]));
+  // Recover only the pin, preserving business edits and explicit user clears.
+  const pinModel=RotaMapaGoogleModel,sources=[];
+  for(const key of Object.keys(localStorage)){
+   if(!(key.startsWith('rotamapa.clients.v1:'+userId+':')||key==='projeto_rota_mapa_v1'&&localStorage.getItem(TRAXIO_SYNC_OWNER)===userId))continue;
+   try{const rows=JSON.parse(localStorage.getItem(key));if(Array.isArray(rows))for(const record of rows)if(record&&typeof record==='object')sources.push({record,portfolio:key==='projeto_rota_mapa_v1'?RotaMapaPortfolioScope.DEFAULT:key.slice(('rotamapa.clients.v1:'+userId+':').length)});}catch{}
+  }
+  const historical=pinModel.recoverHistory(clients,sources),restoredIds=new Set();
+  const recovered=historical.map((c,i)=>{const r=remoteById.get(String(c.id)),prior=baseline[String(c.id)];if(r?.deleted_at||r?.data?.active===false||prior?.inactive)return clients[i];if(r&&!r.deleted_at&&r.data?.active!==false&&(!prior||r.revision>=prior.revision))c=pinModel.restore(c,r.data);if(cloudCanonical(c)!==cloudCanonical(clients[i]))restoredIds.add(String(c.id));return c;});
+  if(restoredIds.size){
+   guard();const backupKey='rotamapa.location.recovery.v1:'+userId+':'+portfolio;
+   if(!localStorage.getItem(backupKey))localStorage.setItem(backupKey,JSON.stringify({at:new Date().toISOString(),clients}));
+   localStorage.setItem(KEY,JSON.stringify(recovered));clients=recovered;render();
+   for(const id of restoredIds){const r=remoteById.get(id),prior=baseline[id],c=clients.find(c=>String(c.id)===id);if(!r||r.deleted_at||r.data?.active===false)continue;let old;try{old=prior?.hash?JSON.parse(prior.hash):c;}catch{continue;}
+    if(cloudCanonical(pinModel.nonLocation(old))===cloudCanonical(pinModel.nonLocation(r.data)))baseline[id]={hash:cloudCanonical(r.data),revision:r.revision};
+   }
+   traxioWriteBase(userId,baseline);
+  }
+  // A deliberate newer clear is a user edit, not a missing point to restore.
+  for(const c of clients){const id=String(c.id),r=remoteById.get(id),prior=baseline[id];if(!r||r.deleted_at||r.data?.active===false||!pinModel.confirmed(r.data)||!pinModel.clearedAfter(c,r.data)||c.lat!=null&&c.lon!=null)continue;let old;try{old=prior?.hash?JSON.parse(prior.hash):c;}catch{continue;}if((!prior||r.revision>=prior.revision)&&cloudCanonical(pinModel.nonLocation(old))===cloudCanonical(pinModel.nonLocation(r.data)))baseline[id]={hash:cloudCanonical(r.data),revision:r.revision};}
   const snapshot=clients.filter(c=>!selected||selected.has(String(c.id))).map(c=>JSON.parse(JSON.stringify(c)));
   const localById=new Map(snapshot.map(c=>[String(c.id),c]));
   const pendingReceive=[],pendingInactive=[];
@@ -876,6 +895,7 @@ async function traxioAutoSync({onlyIds=null}={}){
     continue;
    }
    const localHash=cloudCanonical(current);
+   if(pinModel.clearedAfter(current,r.data)&&!valid(current.lat,current.lon)&&pinModel.confirmed(r.data)&&prior?.hash!==remoteHash){conflicts++;continue;}
    // Stale reads and automatic geocoding must never replace a user's confirmed pin.
    if(prior&&Number.isSafeInteger(r.revision)&&r.revision<prior.revision){conflicts++;continue;}
    if(TraxioPlanner.location(current).kind==='confirmed'&&valid(current.lat,current.lon)&&TraxioPlanner.location(r.data).kind!=='confirmed'&&localHash!==remoteHash&&!(prior&&prior.hash===remoteHash)){conflicts++;continue;}
