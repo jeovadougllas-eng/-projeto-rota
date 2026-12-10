@@ -1,0 +1,34 @@
+{
+  "version": "1.20.2",
+  "sourceCommit": "b08cc752d3cdf9bacecbbb37900d2d0db4f9262e",
+  "deploymentId": "dpl_HVJJUeZykowMrzfdn2tBZP6hoJdN",
+  "status": "READY",
+  "target": "production",
+  "url": "https://rotamapa.dougapps.com.br/",
+  "validation": {
+    "modelTests": 403,
+    "localBrowserCases": 18,
+    "iphoneSpecificCasesSkipped": 14,
+    "publishedBrowserCases": 6,
+    "publicIntegrityChecks": 10,
+    "personalDataWrites": 0
+  },
+  "fixes": [
+    "Coherent installed public HTML and assets for app links with parameters; no query stored",
+    "Update check on startup",
+    "Stalled activation deadline releases modal and buttons",
+    "Late activation requires guarded explicit reopen"
+  ],
+  "preserved": [
+    "Local stores, offline outboxes, orders, client IDs and confirmed locations",
+    "Account and wallet isolation and RLS",
+    "Multiwindow safe activation and edit/route guards",
+    "Android suspension"
+  ],
+  "limits": [
+    "Actual tablet symptoms not remotely certified; public production had no observed rollback",
+    "Installed PWA must receive and apply update",
+    "EMS sharing not activated: pending recipient destination choice to avoid mixing employers",
+    "No personal browser data cleared; no real login performed"
+  ]
+}
