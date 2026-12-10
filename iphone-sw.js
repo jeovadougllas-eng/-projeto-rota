@@ -50,8 +50,10 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
 self.addEventListener('fetch',event=>{
  const r=event.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==self.location.origin)return;
  if(r.mode==='navigate'){
-  const launchQuery=[...u.searchParams].every(([key,value])=>key==='source'&&['iphone-pwa','pwa'].includes(value))&&[...u.searchParams].length<=1;
-  if(!['/','/index.html','/login','/cadastro','/recuperar-senha'].includes(u.pathname)||!launchQuery||u.hash)return;
+  // All app URLs use the same public template. Keep HTML and its assets in one
+  // release even with campaign or authentication parameters; never store the URL
+  // or its parameters. Auth code handling still reads the unchanged browser URL.
+  if(!['/','/index.html','/login','/cadastro','/recuperar-senha'].includes(u.pathname))return;
   event.respondWith(caches.open(SHELL).then(async c=>(await c.match('/'))||fetch(r).catch(async()=>await c.match(OFFLINE))));return;
  }
  if(!u.pathname.startsWith('/assets/')&&u.pathname!=='/iphone.webmanifest')return;
