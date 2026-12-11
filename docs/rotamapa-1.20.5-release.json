@@ -1,0 +1,32 @@
+{
+  "version": "1.20.5",
+  "sourceCommit": "8359f5d06d0112f9bf4baf49a369110685148386",
+  "deploymentId": "dpl_BS4cfcFrME6HqjsNkJprwQyAndtF",
+  "status": "READY",
+  "target": "production",
+  "url": "https://rotamapa.dougapps.com.br/",
+  "validation": {
+    "unitTests": 3,
+    "localBrowserCases": 10,
+    "publishedLegacyOriginCases": 4,
+    "publicHashChecks": 12
+  },
+  "fixed": "Both app-install guide copy buttons use the official public domain instead of current location.origin",
+  "preserved": [
+    "Service worker and updates on current origin",
+    "Legacy alias and recovery link",
+    "Local data, pending queues, sessions, client IDs and location guards",
+    "Seasonal calendar, icons and plan configuration"
+  ],
+  "canonicalAppUrl": "https://rotamapa.dougapps.com.br/",
+  "redirectsAdded": 0,
+  "personalDataWrites": 0,
+  "limits": [
+    "Existing installations can remain at old origin",
+    "Synchronize pending changes on old origin before moving; offline stores are origin-specific",
+    "Receiving fix requires applying update in current PWA",
+    "iPhone UI simulated in Chromium; physical device not certified"
+  ],
+  "rollback": "Previous Web/PWA deployment, without clearing any personal storage",
+  "android": "suspended"
+}
