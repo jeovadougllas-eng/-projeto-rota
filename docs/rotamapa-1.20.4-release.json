@@ -1,0 +1,77 @@
+{
+  "version": "1.20.4",
+  "sourceCommit": "666b7647e89a284a19d95437b95babc434024ab9",
+  "deploymentId": "dpl_4YjSkaMyVjAA727Stnz1K3ye278V",
+  "status": "READY",
+  "target": "production",
+  "url": "https://rotamapa.dougapps.com.br/",
+  "schedule": [
+    {
+      "id": "natal-2026",
+      "month": "2026-12"
+    },
+    {
+      "id": "verao-2027",
+      "month": "2027-01"
+    },
+    {
+      "id": "carnaval-2027",
+      "month": "2027-02"
+    }
+  ],
+  "timeZone": "America/Sao_Paulo",
+  "personalThemeRestoredFrom": "2027-03-01T03:00:00Z",
+  "validation": {
+    "modelTests": 406,
+    "localBrowserCases": 10,
+    "publishedBrowserCases": 4,
+    "publicHashChecks": 30,
+    "manifestMimeTypes": "application JSON verified",
+    "identityAndIconSizes": "passed",
+    "calendarTransitions": "passed",
+    "contrastAudits": [
+      {
+        "test": "seasonal-calendar-January--e2847-ount-sections-in-both-modes-phone-dark",
+        "views": 266,
+        "textChecks": 20259,
+        "issues": 0
+      },
+      {
+        "test": "seasonal-calendar-February-c09c0-ount-sections-in-both-modes-phone-dark",
+        "views": 266,
+        "textChecks": 20574,
+        "issues": 0
+      },
+      {
+        "test": "seasonal-calendar-February-c09c0-ount-sections-in-both-modes-desktop-light",
+        "views": 266,
+        "textChecks": 23038,
+        "issues": 0
+      },
+      {
+        "test": "seasonal-calendar-January--e2847-ount-sections-in-both-modes-desktop-light",
+        "views": 266,
+        "textChecks": 23039,
+        "issues": 0
+      }
+    ]
+  },
+  "publicFiles": 334,
+  "offlineCachedFiles": 298,
+  "databaseWrites": 0,
+  "nativeUpdates": "suspended",
+  "artifacts": {
+    "pdf": "/workspace/artifacts/RM-Janeiro-Fevereiro-2027/RotaMapa-Mockups-Janeiro-Fevereiro-2027.pdf",
+    "pdfPages": 55,
+    "screenCaptures": 320,
+    "icons": 3
+  },
+  "limits": [
+    "Must receive/apply 1.20.4 before the scheduled dates",
+    "Calendar uses device clock in Sao Paulo timezone",
+    "Installed launcher icons depend on browser/OS; iPhone may keep installation-time icon",
+    "No recurring automatic schedule beyond February 2027",
+    "No real account login or personal data writes performed"
+  ],
+  "rollback": "Previous Web/PWA deployment, keeping personal stores and permanent-location backend guards"
+}
