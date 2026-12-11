@@ -1,14 +1,9 @@
 /* Public dated seasonal artwork only. No account data or personal theme is written. */
 (function(){'use strict';
  if(window.TraxioNative||window.Capacitor?.isNativePlatform?.())return;
- const campaigns=Object.freeze([
-  Object.freeze({month:'2026-12',id:'natal-2026',label:'Natal · dezembro de 2026',art:'assets/campaigns/natal-ems-dezembro-2026.png',icon:'natal-2026'}),
-  Object.freeze({month:'2027-01',id:'verao-2027',label:'Verão · janeiro de 2027',art:'assets/campaigns/verao-ems-janeiro-2027.png',icon:'verao-2027'}),
-  Object.freeze({month:'2027-02',id:'carnaval-2027',label:'Carnaval · fevereiro de 2027',art:'assets/campaigns/carnaval-ems-fevereiro-2027.png',icon:'carnaval-2027'})
- ]);
- const links=[...document.querySelectorAll('link[rel="manifest"],link[rel="icon"],link[rel="apple-touch-icon"]')].map(node=>({node,href:node.getAttribute('href')}));
+ const links=[...document.querySelectorAll('link[rel="manifest"],link[rel="icon"],link[rel="apple-touch-icon"]')].map(node=>({node,href:node.dataset.rmDefaultHref||node.getAttribute('href')}));
  function identity(c){for(const {node,href}of links){const rel=node.getAttribute('rel'),path=!c?.icon?href:rel==='manifest'?'/assets/campaigns/'+c.icon+'.webmanifest':'/assets/campaigns/'+c.icon+'-icon-'+(rel==='apple-touch-icon'?180:32)+'.png';if(node.getAttribute('href')!==path)node.setAttribute('href',path);}const guide=document.querySelector('#updateIdentityDialog img');if(guide)guide.src=c?.icon?'/assets/campaigns/'+c.icon+'-icon-180.png':'/assets/rotamapa/icon-180.png';}
- function current(date=new Date()){const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit'}).formatToParts(date),month=parts.find(p=>p.type==='year')?.value+'-'+parts.find(p=>p.type==='month')?.value;return campaigns.find(c=>c.month===month)||null;}
+ function current(date=new Date()){return window.RotaMapaSeasonalCalendar.current(date);}
  function active(date=new Date()){return !!current(date);}
  function apply(dark=document.body.classList.contains('traxio-dark')){
   const b=document.body,c=current();identity(c);const notice=document.getElementById('rmSeasonalNotice');if(notice){notice.hidden=!c;if(c)notice.textContent='Tema '+c.label+' ativo. Suas escolhas pessoais permanecem salvas e voltam ao terminar o calendário sazonal.';}if(!c){delete b.dataset.rmSeasonal;return false;}const {id,art}=c;

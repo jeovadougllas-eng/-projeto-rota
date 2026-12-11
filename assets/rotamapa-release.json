@@ -1,9 +1,10 @@
 {
-  "version": "1.20.5",
+  "version": "1.20.6",
   "channel": "Atualização de testes",
   "supportEmail": "suporte@rotamapa.example",
   "supportDemo": true,
   "notes": [
+    "Instalação no Chrome recebe o manifesto e os ícones sazonais desde o início do carregamento, antes da interface. Identidade e dados preservados; ícones já adicionados continuam sujeitos à atualização do navegador.",
     "Links públicos de instalação e compartilhamento usam rotamapa.dougapps.com.br, inclusive quando a PWA está no endereço antigo. Atualização permanece segura na instalação atual, preservando dados locais.",
     "Calendário sazonal: Natal em dezembro, Verão a partir de 1º de janeiro de 2027 e Carnaval a partir de 1º de fevereiro. Ícones temáticos com a identidade RM e preferências pessoais preservadas. Ícones já instalados dependem do navegador para atualização.",
     "Tema natalino EMS de dezembro: modos claro e escuro, painéis de leitura protegidos e identidade sazonal em todos os menus. Preferências pessoais preservadas; retorno automático ao tema salvo em janeiro.",
