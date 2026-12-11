@@ -1,0 +1,54 @@
+{
+  "version": "1.20.3",
+  "sourceCommit": "e2251f2531a76ab2e82d639aa188be8e5fdddc0e",
+  "deploymentId": "dpl_7u1tfUXHnarjeUSnG85zpUiAJFLq",
+  "status": "READY",
+  "target": "production",
+  "url": "https://rotamapa.dougapps.com.br/",
+  "period": {
+    "timeZone": "America/Sao_Paulo",
+    "start": "2026-12-01T03:00:00Z",
+    "endExclusive": "2027-01-01T03:00:00Z"
+  },
+  "validation": {
+    "modelTests": 405,
+    "localBrowserCases": 28,
+    "publishedBrowserCases": 6,
+    "publicHashChecks": 14,
+    "contrastAudits": [
+      {
+        "viewport": "phone",
+        "views": 266,
+        "textChecks": 20585,
+        "issues": 0
+      },
+      {
+        "viewport": "desktop",
+        "views": 266,
+        "textChecks": 22975,
+        "issues": 0
+      }
+    ],
+    "storedThemeRestoration": "passed",
+    "loginContrast": "passed",
+    "offlineAndPersonalPhotoRegression": "passed"
+  },
+  "publicFiles": 317,
+  "offlineCachedFiles": 281,
+  "personalDataWrites": 0,
+  "databaseMigrations": [],
+  "preserved": [
+    "Personal themes, images and owner-scoped storage keys",
+    "Clients, confirmed locations, routes, orders, billing and account isolation",
+    "Map canvas and navigation controls",
+    "Existing update guards and native suspension"
+  ],
+  "limits": [
+    "Receiving installed PWA requires applying the safe update",
+    "Calendar follows the device clock with Sao Paulo boundaries",
+    "Physical iOS and tablet hardware not directly certified",
+    "This is the approved December campaign, not a monthly administration system"
+  ],
+  "rollback": "Previous Web/PWA deployment; retain durable-location backend guards and all personal stores",
+  "android": "suspended"
+}
