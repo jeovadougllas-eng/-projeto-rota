@@ -1,0 +1,39 @@
+{
+  "version": "1.20.6",
+  "sourceCommit": "e8fd275f13f0b53a423e707f55e92a4cb88548ed",
+  "deploymentId": "dpl_Ge4oegW4TAhUsyD5mS3GXv9PoCW1",
+  "status": "READY",
+  "target": "production",
+  "url": "https://rotamapa.dougapps.com.br/",
+  "fix": "Synchronous head bootstrap selects seasonal manifest, apple icon and favicon before the first browser manifest read",
+  "validation": {
+    "modelTests": 406,
+    "localBrowserCases": 8,
+    "publishedFirstManifestCases": 2,
+    "publicHashChecks": 12,
+    "monthsChecked": [
+      "2026-12",
+      "2027-01",
+      "2027-02",
+      "2027-03"
+    ],
+    "cdpManifestValidation": "passed with late appearance module blocked"
+  },
+  "publicFiles": 335,
+  "offlineCachedFiles": 299,
+  "personalDataWrites": 0,
+  "databaseMigrations": [],
+  "preserved": [
+    "App id, scope, start_url and original fallback identity",
+    "Account/portfolio stores, confirmed locations, sessions, pending queues and theme preferences",
+    "Calendar and safe PWA updates",
+    "Native Android suspension"
+  ],
+  "limits": [
+    "Physical tablet and launcher not accessed",
+    "Installed launcher icon refresh is controlled by browser/OS",
+    "No promise of immediate icon replacement for an existing shortcut",
+    "Apply update without uninstalling or clearing personal data"
+  ],
+  "rollback": "Prior Web/PWA deployment, preserving all personal stores and permanent-location backend guards"
+}
