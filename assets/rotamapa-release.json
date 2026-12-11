@@ -1,9 +1,10 @@
 {
-  "version": "1.20.2",
+  "version": "1.20.3",
   "channel": "Atualização de testes",
   "supportEmail": "suporte@rotamapa.example",
   "supportDemo": true,
   "notes": [
+    "Tema natalino EMS de dezembro: modos claro e escuro, painéis de leitura protegidos e identidade sazonal em todos os menus. Preferências pessoais preservadas; retorno automático ao tema salvo em janeiro.",
     "Atualização Web/PWA: verificação ao abrir, proteção contra mistura de versões em links com parâmetros e desbloqueio seguro quando a ativação demora. Nenhum dado local é apagado.",
     "Localizações confirmadas e validadas por endereço não vencem mais em 27 dias. Proteção contra perda por cópias antigas, recuperação de pontos salvos na conta e no aparelho, preservando alterações manuais e exclusões intencionais.",
     "Preparação Mercado Pago: checkout identificado, confirmação de pagamento no servidor, acesso por e-mail e cadastro, períodos pagos e cancelamento de renovação. Contratação bloqueada até configurar planos/credenciais e validar pagamento e e-mail reais. Acessos existentes preservados; novas contas começam no Essencial.",
