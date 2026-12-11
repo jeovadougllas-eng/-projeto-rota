@@ -22,7 +22,7 @@ document.getElementById('closeIphoneInstall').onclick=()=>dialog.close();
 dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();}});
 dialog.addEventListener('close',()=>{if(!button.hidden&&button.isConnected)button.focus();});
 document.getElementById('copyIphoneAppLink').onclick=async()=>{
- const canonical=location.origin+'/',status=document.getElementById('iphoneInstallStatus');
+ const canonical='https://rotamapa.dougapps.com.br/',status=document.getElementById('iphoneInstallStatus');
  try{await navigator.clipboard.writeText(canonical);status.textContent='Link copiado. Cole-o no Safari para continuar.';}
  catch{status.replaceChildren(document.createTextNode('Copie este link e abra-o no Safari: '));const link=document.createElement('input');link.type='url';link.readOnly=true;link.value=canonical;link.setAttribute('aria-label','Link do aplicativo');status.append(link);link.focus();link.select();}
 };

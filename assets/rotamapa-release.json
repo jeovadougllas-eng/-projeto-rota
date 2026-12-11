@@ -1,9 +1,10 @@
 {
-  "version": "1.20.4",
+  "version": "1.20.5",
   "channel": "Atualização de testes",
   "supportEmail": "suporte@rotamapa.example",
   "supportDemo": true,
   "notes": [
+    "Links públicos de instalação e compartilhamento usam rotamapa.dougapps.com.br, inclusive quando a PWA está no endereço antigo. Atualização permanece segura na instalação atual, preservando dados locais.",
     "Calendário sazonal: Natal em dezembro, Verão a partir de 1º de janeiro de 2027 e Carnaval a partir de 1º de fevereiro. Ícones temáticos com a identidade RM e preferências pessoais preservadas. Ícones já instalados dependem do navegador para atualização.",
     "Tema natalino EMS de dezembro: modos claro e escuro, painéis de leitura protegidos e identidade sazonal em todos os menus. Preferências pessoais preservadas; retorno automático ao tema salvo em janeiro.",
     "Atualização Web/PWA: verificação ao abrir, proteção contra mistura de versões em links com parâmetros e desbloqueio seguro quando a ativação demora. Nenhum dado local é apagado.",
