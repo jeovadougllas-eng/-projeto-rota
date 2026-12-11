@@ -1,23 +1,23 @@
 /* Scoped decorative layer; map canvases, route controls and semantic warnings stay intact. */
-body.rm-field.traxio-ui-ready[data-rm-seasonal="natal-2026"] :is(.field-page-hero,#painel .traxio-hero){background-image:linear-gradient(90deg,rgba(2,13,39,.8),rgba(2,13,39,.12)),var(--rm-seasonal-art)!important;background-size:cover!important;background-position:center 38%!important;border:1px solid #a88a50!important}
-body.rm-field[data-rm-seasonal="natal-2026"] :is(.field-page-hero .field-hero-image,#painel .traxio-hero img){opacity:0!important}
-body.rm-field[data-rm-seasonal="natal-2026"] :is(.field-page-hero,#painel .traxio-hero) :is(h2,h3){color:#fff!important;background:transparent!important;text-shadow:0 2px 6px #000!important}
-body.rm-field[data-rm-seasonal="natal-2026"] .rm-topic-card{border-top-color:#b39459!important}
-body.rm-field[data-rm-seasonal="natal-2026"] :is(button,input,select,textarea,a):focus-visible{outline:3px solid var(--rm-theme-ink)!important;outline-offset:3px}
-body[data-rm-seasonal="natal-2026"] #authScreen{background:linear-gradient(rgba(3,15,38,.35),rgba(3,15,38,.25)),var(--rm-seasonal-art) center/cover!important}
-body[data-rm-seasonal="natal-2026"] #authScreen :is(.traxio-scene,.auth-scene){display:none!important}
-body[data-rm-seasonal="natal-2026"] #authScreen::before,body[data-rm-seasonal="natal-2026"] #authScreen::after{display:none!important}
-body[data-rm-seasonal="natal-2026"] #authScreen .auth-panel{background:var(--rm-theme-solid)!important;color:var(--rm-theme-ink)!important;border-color:var(--rm-theme-line)!important}
-body[data-rm-seasonal="natal-2026"] #authScreen .auth-panel :is(h1,h2,h3,p,label){color:var(--rm-theme-ink)!important}
-body[data-rm-seasonal="natal-2026"] #authScreen :is(input,select,textarea){background:var(--rm-theme-field)!important;color:var(--rm-theme-ink)!important;border-color:var(--rm-theme-line)!important}
-body[data-rm-seasonal="natal-2026"] #authScreen input::placeholder{color:var(--rm-theme-muted)!important;opacity:1}
-body[data-rm-seasonal="natal-2026"] #authScreen :is(#authLogin,button[type=submit]){background:var(--rm-theme-accent)!important;color:var(--rm-theme-on-accent)!important}
-body[data-rm-seasonal="natal-2026"] #authScreen :is(a,button:not([type=submit])){color:var(--rm-theme-ink)!important}
+body.rm-field.traxio-ui-ready[data-rm-seasonal] :is(.field-page-hero,#painel .traxio-hero){background-image:linear-gradient(90deg,rgba(2,13,39,.8),rgba(2,13,39,.12)),var(--rm-seasonal-art)!important;background-size:cover!important;background-position:center 38%!important;border:1px solid #a88a50!important}
+body.rm-field[data-rm-seasonal] :is(.field-page-hero .field-hero-image,#painel .traxio-hero img){opacity:0!important}
+body.rm-field[data-rm-seasonal] :is(.field-page-hero,#painel .traxio-hero) :is(h2,h3){color:#fff!important;background:transparent!important;text-shadow:0 2px 6px #000!important}
+body.rm-field[data-rm-seasonal] .rm-topic-card{border-top-color:#b39459!important}
+body.rm-field[data-rm-seasonal] :is(button,input,select,textarea,a):focus-visible{outline:3px solid var(--rm-theme-ink)!important;outline-offset:3px}
+body[data-rm-seasonal] #authScreen{background:linear-gradient(rgba(3,15,38,.35),rgba(3,15,38,.25)),var(--rm-seasonal-art) center/cover!important}
+body[data-rm-seasonal] #authScreen :is(.traxio-scene,.auth-scene){display:none!important}
+body[data-rm-seasonal] #authScreen::before,body[data-rm-seasonal] #authScreen::after{display:none!important}
+body[data-rm-seasonal] #authScreen .auth-panel{background:var(--rm-theme-solid)!important;color:var(--rm-theme-ink)!important;border-color:var(--rm-theme-line)!important}
+body[data-rm-seasonal] #authScreen .auth-panel :is(h1,h2,h3,p,label){color:var(--rm-theme-ink)!important}
+body[data-rm-seasonal] #authScreen :is(input,select,textarea){background:var(--rm-theme-field)!important;color:var(--rm-theme-ink)!important;border-color:var(--rm-theme-line)!important}
+body[data-rm-seasonal] #authScreen input::placeholder{color:var(--rm-theme-muted)!important;opacity:1}
+body[data-rm-seasonal] #authScreen :is(#authLogin,button[type=submit]){background:var(--rm-theme-accent)!important;color:var(--rm-theme-on-accent)!important}
+body[data-rm-seasonal] #authScreen :is(a,button:not([type=submit])){color:var(--rm-theme-ink)!important}
 #rmSeasonalNotice{background:var(--rm-theme-solid);color:var(--rm-theme-ink);padding:10px;border:1px solid var(--rm-theme-line);border-radius:8px}
-body[data-rm-seasonal="natal-2026"] #authScreen button:not([type=submit]){background:var(--rm-theme-field)!important;color:var(--rm-theme-ink)!important;border-color:var(--rm-theme-line)!important}
-body[data-rm-seasonal="natal-2026"] #authScreen :is(input,select,textarea):focus-visible{outline:3px solid var(--rm-theme-ink)!important;outline-offset:3px}
-body[data-rm-seasonal="natal-2026"] #authScreen .rotamapa-brand-tagline{background:#002e38!important;color:#fff!important}
-body[data-rm-seasonal="natal-2026"] #authScreen .auth-feature{background:var(--rm-theme-solid)!important;color:var(--rm-theme-ink)!important;border-radius:8px}
-body[data-rm-seasonal="natal-2026"] #authScreen .auth-feature :is(span,strong,small){color:var(--rm-theme-ink)!important}
-body[data-rm-seasonal="natal-2026"] #authScreen .auth-panel :is(span,strong,small){color:inherit!important}
-body[data-rm-seasonal="natal-2026"] #authScreen .traxio-auth-links,body[data-rm-seasonal="natal-2026"] #authScreen .traxio-auth-links>span{color:var(--rm-theme-ink)!important}
+body[data-rm-seasonal] #authScreen button:not([type=submit]){background:var(--rm-theme-field)!important;color:var(--rm-theme-ink)!important;border-color:var(--rm-theme-line)!important}
+body[data-rm-seasonal] #authScreen :is(input,select,textarea):focus-visible{outline:3px solid var(--rm-theme-ink)!important;outline-offset:3px}
+body[data-rm-seasonal] #authScreen .rotamapa-brand-tagline{background:#002e38!important;color:#fff!important}
+body[data-rm-seasonal] #authScreen .auth-feature{background:var(--rm-theme-solid)!important;color:var(--rm-theme-ink)!important;border-radius:8px}
+body[data-rm-seasonal] #authScreen .auth-feature :is(span,strong,small){color:var(--rm-theme-ink)!important}
+body[data-rm-seasonal] #authScreen .auth-panel :is(span,strong,small){color:inherit!important}
+body[data-rm-seasonal] #authScreen .traxio-auth-links,body[data-rm-seasonal] #authScreen .traxio-auth-links>span{color:var(--rm-theme-ink)!important}

@@ -1,9 +1,10 @@
 {
-  "version": "1.20.3",
+  "version": "1.20.4",
   "channel": "Atualização de testes",
   "supportEmail": "suporte@rotamapa.example",
   "supportDemo": true,
   "notes": [
+    "Calendário sazonal: Natal em dezembro, Verão a partir de 1º de janeiro de 2027 e Carnaval a partir de 1º de fevereiro. Ícones temáticos com a identidade RM e preferências pessoais preservadas. Ícones já instalados dependem do navegador para atualização.",
     "Tema natalino EMS de dezembro: modos claro e escuro, painéis de leitura protegidos e identidade sazonal em todos os menus. Preferências pessoais preservadas; retorno automático ao tema salvo em janeiro.",
     "Atualização Web/PWA: verificação ao abrir, proteção contra mistura de versões em links com parâmetros e desbloqueio seguro quando a ativação demora. Nenhum dado local é apagado.",
     "Localizações confirmadas e validadas por endereço não vencem mais em 27 dias. Proteção contra perda por cópias antigas, recuperação de pontos salvos na conta e no aparelho, preservando alterações manuais e exclusões intencionais.",

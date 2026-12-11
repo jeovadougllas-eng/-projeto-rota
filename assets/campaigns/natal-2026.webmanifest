@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "RotaMapa",
+  "short_name": "RotaMapa",
+  "description": "RotaMapa — gestão comercial em campo. Organize clientes, visitas, pedidos e acompanhamento comercial.",
+  "lang": "pt-BR",
+  "start_url": "/?source=iphone-pwa",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#052b36",
+  "theme_color": "#052b36",
+  "icons": [
+    {
+      "src": "/assets/campaigns/natal-2026-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/campaigns/natal-2026-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
