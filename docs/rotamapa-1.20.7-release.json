@@ -1,0 +1,28 @@
+{
+  "version": "1.20.7",
+  "sourceCommit": "96a865b20c93185dd3dd4cc98fb2426c66aaeadd",
+  "deploymentId": "dpl_AgtXwKh2H2BFYxfpoEuvbhyB92Aq",
+  "status": "READY",
+  "target": "production",
+  "url": "https://rotamapa.dougapps.com.br/",
+  "fix": "Recover initial or late Google map failure using existing MapLibre renderer while preserving confirmed points, route, selection and GPS",
+  "validation": {
+    "modelTests": 406,
+    "localGoogleBrowserCases": 54,
+    "publishedSyntheticRecoveryCases": 6,
+    "publicHashChecks": 16,
+    "npmCheck": "passed",
+    "diffCheck": "passed"
+  },
+  "publicFiles": 335,
+  "personalDataWrites": 0,
+  "databaseMigrations": [],
+  "googleCloudChanges": false,
+  "limits": [
+    "Underlying Google authorization error remains unverified; browser key allowed-domain configuration was already performed according to owner",
+    "Google Cloud admin and exact SDK console error unavailable",
+    "Published tests used synthetic accounts, mocked Google/API and real bundled MapLibre with local style; no paid lookup or real account login",
+    "Apply Web/PWA update without clearing data or uninstalling"
+  ],
+  "rollback": "Restore deployment dpl_Ge4oegW4TAhUsyD5mS3GXv9PoCW1; preserve permanent-location guards and all personal stores"
+}
