@@ -1,0 +1,26 @@
+{
+  "version": "1.20.8",
+  "sourceCommit": "8fb6e303f30d691e17fbd002188718b919532033",
+  "deploymentId": "dpl_5nWo6M1kLdwFSn7iAaTwsgNZamVs",
+  "status": "READY",
+  "target": "production",
+  "url": "https://rotamapa.dougapps.com.br/",
+  "fix": "Show a known Google Maps SDK error code and explanation locally to diagnose real provider denial; no raw message or storage",
+  "validation": {
+    "localSyntheticBrowserCases": 8,
+    "publishedSyntheticDiagnosticCases": 2,
+    "publicHashChecks": 10,
+    "npmCheck": "passed",
+    "diffCheck": "passed"
+  },
+  "personalDataWrites": 0,
+  "googleCloudChanges": false,
+  "databaseMigrations": [],
+  "limits": [
+    "Actual Google denial reason pending code emitted on affected device",
+    "gm_authFailure has no reason argument; unrecognized/no SDK console code cannot be diagnosed from the callback",
+    "No real account login, paid Google lookup, key read/decrypt or Google Cloud admin access",
+    "Codes in tests are synthetic, not proof of a billing issue"
+  ],
+  "rollback": "Prior deployment dpl_AgtXwKh2H2BFYxfpoEuvbhyB92Aq; preserve permanent client points"
+}
