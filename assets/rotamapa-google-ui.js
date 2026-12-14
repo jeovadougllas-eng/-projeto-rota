@@ -1,6 +1,32 @@
 /* Google provider activation is account-scoped; keys never enter storage or logs. */
 document.addEventListener('DOMContentLoaded',()=>{
  'use strict';const G=RotaMapaGoogleModel,originalLocate=TraxioGeo.locate;let config=null,pending=null,scopeKey='',allowed=false,sdkPromise=null,started=null,fatal=null,mapFailure=null,rejectSdk=null;const freeSDK=window.maplibregl;
+ // Google's authorization callback has no reason argument. Retain only a known SDK code,
+ // never its raw console message, URL, key, client data or browser storage.
+ const googleReasons=Object.freeze({
+  BillingNotEnabledMapError:'O faturamento do projeto Google não está habilitado.',
+  ClientBillingNotEnabledMapError:'O faturamento do projeto Google não está habilitado.',
+  RefererNotAllowedMapError:'O Google recusou o endereço deste site na chave usada pelo mapa.',
+  ApiNotActivatedMapError:'A Maps JavaScript API não está ativada no projeto da chave usada.',
+  ApiTargetBlockedMapError:'As restrições de API desta chave bloqueiam a Maps JavaScript API.',
+  InvalidKeyMapError:'O Google considera inválida a chave de navegador usada neste mapa.',
+  ExpiredKeyMapError:'O Google considera expirada a chave de navegador usada neste mapa.',
+  MissingKeyMapError:'A requisição do mapa chegou ao Google sem a chave de navegador.',
+  OverQuotaMapError:'O Google informou que a cota do projeto foi excedida.',
+  ProjectDeniedMapError:'O Google negou acesso ao projeto desta chave.',
+  DeletedApiProjectMapError:'O projeto Google associado à chave foi excluído.',
+  ApiProjectMapError:'O Google não conseguiu validar o projeto associado à chave.',
+  RefererDeniedMapError:'O Google bloqueou o acesso deste site.',
+  TOSViolationMapError:'O Google bloqueou o projeto por uma restrição dos termos do serviço.'
+ });
+ let googleDiagnostic=null;
+ const diagnostic=document.createElement('p');diagnostic.id='googleMapDiagnostic';diagnostic.hidden=true;diagnostic.setAttribute('role','status');$('mapStatus')?.after(diagnostic);
+ const originalConsoleError=console.error;
+ console.error=function(...args){
+  for(const value of args){if(typeof value!=='string')continue;const code=/Google Maps JavaScript API error:\s*([A-Za-z]+MapError)\b/.exec(value)?.[1];if(!Object.hasOwn(googleReasons,code||''))continue;googleDiagnostic=Object.freeze({code,message:googleReasons[code]});diagnostic.textContent='Diagnóstico Google: '+code+' — '+googleReasons[code];diagnostic.hidden=false;}
+  return originalConsoleError.apply(this,args);
+ };
+ window.RotaMapaGoogleDiagnostic=Object.freeze({current:()=>googleDiagnostic});
  const scope=()=>{const owner=localStorage.getItem('traxio_sync_owner_v29'),portfolio=RotaMapaPortfolioScope.loadedId;if(!owner||document.body.classList.contains('auth-locked'))throw Error('Entre na sua conta.');return{owner,portfolio,key:owner+':'+portfolio};};
  async function request(body,signal){const c=scope(),session=await authClient.auth.getSession();if(scope().key!==c.key||session.data?.session?.user?.id!==c.owner)throw Error('A conta mudou.');const r=await fetch('/api/google-location',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.data.session.access_token,'x-rotamapa-portfolio':c.portfolio},body:JSON.stringify(body),signal:signal?AbortSignal.any([signal,AbortSignal.timeout(40000)]):AbortSignal.timeout(40000)});if(scope().key!==c.key)throw Error('A carteira mudou.');const result=await r.json();if(!r.ok){const error=Error(result.error||'Consulta Google indisponível.');error.status=r.status;error.code=result.code;error.resetAt=result.resetAt;throw error;}return result;}
  // Map rendering failure must not discard business points, the selected itinerary or GPS state.

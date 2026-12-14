@@ -1,9 +1,10 @@
 {
-  "version": "1.20.7",
+  "version": "1.20.8",
   "channel": "Atualização de testes",
   "supportEmail": "suporte@rotamapa.example",
   "supportDemo": true,
   "notes": [
+    "Diagnóstico do mapa: exibe o código específico de erro emitido pelo Google, quando disponível, sem armazenar chaves ou dados pessoais. Mapa alternativo e pontos confirmados preservados.",
     "Recuperação do mapa: se o Google negar autorização ou falhar, o mapa alternativo exibe os pontos confirmados e preserva rota, seleção e GPS. Sem repetir buscas nem alterar localizações; a configuração do Google permanece independente.",
     "Instalação no Chrome recebe o manifesto e os ícones sazonais desde o início do carregamento, antes da interface. Identidade e dados preservados; ícones já adicionados continuam sujeitos à atualização do navegador.",
     "Links públicos de instalação e compartilhamento usam rotamapa.dougapps.com.br, inclusive quando a PWA está no endereço antigo. Atualização permanece segura na instalação atual, preservando dados locais.",
