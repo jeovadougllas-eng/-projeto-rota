@@ -165,6 +165,12 @@ document.addEventListener('DOMContentLoaded',()=>{
  initMap=function(){originMapInit();if(map&&!map.__traxioOrigin){map.__traxioOrigin=true;map.on('click',e=>{if(!window.traxioPickingOrigin)return;manualDraft={lat:e.lngLat.lat,lon:e.lngLat.lng,name:'Origem confirmada no mapa'};originMarker?.remove();originMarker=new maplibregl.Marker({color:'#f97316'}).setLngLat([manualDraft.lon,manualDraft.lat]).addTo(map);el('confirmRouteOrigin').hidden=false;el('routeOriginStatus').textContent='Ponto selecionado. Confirme para usá-lo como origem.';});}};
  el('confirmRouteOrigin').onclick=()=>{if(!manualDraft)return;manualOrigin={...manualDraft};window.traxioPickingOrigin=false;cancel('Origem confirmada. Organize as visitas.');lastSignature=signature();el('routeOriginStatus').textContent='Origem confirmada: '+manualOrigin.lat.toFixed(6)+', '+manualOrigin.lon.toFixed(6);el('confirmRouteOrigin').hidden=true;};
  let currentPositionMarker=null,currentPositionMap=null;
+ window.addEventListener('rotamapa:map-replaced',()=>{
+  originMarker?.remove();originMarker=null;clearCurrentPosition();
+  const point=manualDraft||manualOrigin;
+  if(el('origin').value==='manual'&&point&&map){originMarker=new maplibregl.Marker({color:'#f97316',draggable:!!manualDraft}).setLngLat([point.lon,point.lat]).addTo(map);originMarker.on('dragend',()=>{const p=originMarker.getLngLat();manualDraft={lat:p.lat,lon:p.lng,name:point.name};});}
+  if(gpsOrigin&&map)showCurrentPosition(gpsOrigin);
+ });
  function clearCurrentPosition(){currentPositionMarker?.remove();currentPositionMarker=null;currentPositionMap=null;}
  function showCurrentPosition(point){if(!map||!window.maplibregl)return;if(currentPositionMap!==map)clearCurrentPosition();if(!currentPositionMarker){const dot=document.createElement('div');dot.className='rotamapa-current-position';dot.setAttribute('role','img');dot.setAttribute('aria-label','Minha localização atual');dot.title='Minha localização atual';currentPositionMarker=new maplibregl.Marker({element:dot,anchor:'center'}).setLngLat([point.lon,point.lat]).addTo(map);currentPositionMap=map;}else currentPositionMarker.setLngLat([point.lon,point.lat]);}
  window.addEventListener('rotamapa:commerce-scope-changed',clearCurrentPosition);new MutationObserver(()=>{if(document.body.classList.contains('auth-locked'))clearCurrentPosition();}).observe(document.body,{attributes:true,attributeFilter:['class']});

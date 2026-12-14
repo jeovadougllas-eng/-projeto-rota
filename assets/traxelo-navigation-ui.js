@@ -4,6 +4,13 @@ let watch=null,car=null,route=null,arrivedSince=0,previousPosition=null;let rero
 let activeLeg=null,latestFix=null,trackingRequested=false,retryTimer=null,watchRetryTimer=null,retryCount=0;
 let originalMapParent=null,originalMapNext=null,originalPanelParent=null,originalPanelNext=null;
 let following=true,course=null,courseAnchor=null,cameraMap=null,carAngle=0;
+function renderCar(coord){
+if(!car){
+const el=document.createElement('div');el.className='traxio-car-marker';
+el.innerHTML='<svg viewBox="0 0 48 60" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Carro visto de cima"><path d="M24 0L31 9H17Z" fill="#c5f744"/><rect x="10" y="9" width="28" height="43" rx="9" fill="#0876e9" stroke="white" stroke-width="3"/><rect x="5" y="17" width="6" height="12" rx="2" fill="#102b38"/><rect x="37" y="17" width="6" height="12" rx="2" fill="#102b38"/><rect x="5" y="38" width="6" height="11" rx="2" fill="#102b38"/><rect x="37" y="38" width="6" height="11" rx="2" fill="#102b38"/><path d="M15 20L18 14H30L33 20V27H15Z" fill="#d6f6ff"/><rect x="15" y="34" width="18" height="11" rx="3" fill="#143b57"/><path d="M14 49H19M29 49H34" stroke="#f9f0a0" stroke-width="3" stroke-linecap="round"/></svg>';
+car=new maplibregl.Marker({element:el,anchor:'center'}).setLngLat(coord).addTo(map);
+}else car.setLngLat(coord);
+}
 function syncCarDirection(){
  if(!car)return;
  const screenAngle=(course??0)-(map?.getBearing?.()||0);
@@ -132,11 +139,7 @@ if(accuracy<=100){
  latestFix=fix;
 }
 bindCamera();
-if(!car){
-const el=document.createElement('div');el.className='traxio-car-marker';
-el.innerHTML='<svg viewBox="0 0 48 60" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Carro visto de cima"><path d="M24 0L31 9H17Z" fill="#c5f744"/><rect x="10" y="9" width="28" height="43" rx="9" fill="#0876e9" stroke="white" stroke-width="3"/><rect x="5" y="17" width="6" height="12" rx="2" fill="#102b38"/><rect x="37" y="17" width="6" height="12" rx="2" fill="#102b38"/><rect x="5" y="38" width="6" height="11" rx="2" fill="#102b38"/><rect x="37" y="38" width="6" height="11" rx="2" fill="#102b38"/><path d="M15 20L18 14H30L33 20V27H15Z" fill="#d6f6ff"/><rect x="15" y="34" width="18" height="11" rx="3" fill="#143b57"/><path d="M14 49H19M29 49H34" stroke="#f9f0a0" stroke-width="3" stroke-linecap="round"/></svg>';
-car=new maplibregl.Marker({element:el,anchor:'center'}).setLngLat(coord).addTo(map);
-}else car.setLngLat(coord);
+renderCar(coord);
 syncCarDirection();cameraFollow();previousPosition=coord;
 if(!rerouteBusy)status(accuracy>100?'Sinal GPS impreciso · aguardando melhora (±'+Math.round(accuracy)+' m)':'GPS ativo · recálculo automático ligado · precisão ±'+Math.round(accuracy)+' m');
 const target=next();if(!target)return;
@@ -206,6 +209,7 @@ route={id:uid(),legs:options.legs||[],stops:points.filter(x=>Number.isFinite(x.l
 window.traxioVisitedIds.clear();routeGeo=geometry;activeGeometry=geometry;activeLeg=N.firstLeg(geometry,route.legs,next());offRouteSince=null;offRouteSamples=0;$('liveNavigation').hidden=false;$('navigationRecalculate').disabled=true;$('liveStart').disabled=false;$('liveStart').hidden=false;$('liveStop').disabled=true;status('GPS desligado');render();
 };
 $('clearRoute').addEventListener('click',()=>{if(route){stopGPS();route=null;window.traxioVisitedIds.clear();$('liveNavigation').hidden=true;renderMarkers()}});
+window.addEventListener('rotamapa:map-replaced',()=>{car?.remove();car=null;bindCamera();if(trackingRequested&&latestFix){renderCar(latestFix.coord);syncCarDirection();cameraFollow();}});
 window.addEventListener('pagehide',()=>{if(trackingRequested)pauseTracking();});
 new MutationObserver(()=>{if(document.body.classList.contains('auth-locked'))window.traxioResetNavigation();}).observe(document.body,{attributes:true,attributeFilter:['class']});
 })();
