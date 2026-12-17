@@ -1,0 +1,37 @@
+{
+  "version": "1.21.0",
+  "sourceCommit": "ab0d0e41c199c56772682977907efca3b8d84feb",
+  "deploymentId": "dpl_APCj9QdQ3ViNyG9Ps2bfgGwuEyfF",
+  "status": "READY",
+  "target": "production",
+  "url": "https://rotamapa.dougapps.com.br/",
+  "features": [
+    "Separate weekly/monthly visit planning and individual recurring scheduling",
+    "Complete seven-day week/month calendar with existing recurrence counts",
+    "Regional distribution, workdays/hours, daily capacity and editable conflict-checked review",
+    "Scoped sequential schedule writes, stable retry IDs and existing offline queue",
+    "Unsaved period drafts prevent PWA activation, even on a hidden screen"
+  ],
+  "validation": {
+    "modelTests": 413,
+    "finalPeriodModelTestsRepeated": 7,
+    "localBrowserCases": 36,
+    "publishedSyntheticCases": 14,
+    "publicHashChecks": 20,
+    "npmCheck": "passed",
+    "diffCheck": "passed",
+    "visualReview": "tablet light and phone dark, including Christmas campaign"
+  },
+  "publicFiles": 337,
+  "offlineCachedFiles": 301,
+  "personalDataWrites": 0,
+  "databaseMigrations": [],
+  "paidMapLookups": 0,
+  "limits": [
+    "Distribution groups city and district and reserves the user-defined interval; daily route generation calculates road travel time, without live traffic",
+    "Each client enters the chosen period once; automatic repetition remains in individual scheduling",
+    "Existing agenda entitlements are preserved",
+    "No physical device or real account login used in tests"
+  ],
+  "rollback": "Restore 1.20.8 deployment dpl_5nWo6M1kLdwFSn7iAaTwsgNZamVs; schedules use the existing schema and remain readable, with personal stores untouched"
+}
