@@ -83,7 +83,9 @@ const oldReveal=window.RotaMapaFieldUI?.reveal;if(oldReveal)window.RotaMapaField
 // Scheduling.
 const appointmentTabs=take('.appointment-tabs');if(appointmentTabs)appointmentTabs.hidden=true;
 add('agendamentos','agenda','Minha agenda','Consultar compromissos e preparar a rota do dia.',['appointmentListPanel','appointmentStatus'],()=>{click('appointmentListTab');});
-add('agendamentos','novo','Novo agendamento','Escolher cliente, data, horário e lembrete.',['appointmentNewPanel'],()=>click('appointmentNewTab'));
+add('agendamentos','semana','Planejar semana','Distribuir clientes pelos dias de trabalho e revisar horários.',['periodWeekPanel']);
+add('agendamentos','mes','Planejar mês','Organizar o mês por cidade e bairro, com revisão antes de salvar.',['periodMonthPanel']);
+add('agendamentos','novo','Agendar uma visita','Escolher cliente, data, horário e repetição.',['appointmentNewPanel'],()=>click('appointmentNewTab'));
 add('agendamentos','filtros','Filtros e sincronização','Ajustar a consulta dos compromissos.',['fieldAgendaSettings']);
 if($('fieldNewAppointment'))$('fieldNewAppointment').onclick=()=>go('agendamentos','novo');
 const agendaFilter=button('Filtros',()=>go('agendamentos','filtros'),'secondary');$('appointmentListPanel')?.prepend(agendaFilter);
